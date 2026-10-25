@@ -1,0 +1,5 @@
+.DS_Store
+dist/
+assets/raw/fetch.log
+__pycache__/
+.claude/
