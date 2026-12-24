@@ -7,7 +7,7 @@ const SHOTS = 8;            // preguntas por partido
 const PACK_COST = 10;       // estrellas por sobre
 const fresh = () => ({
   name: "", shirt: { color: "#ffc531", num: 10 }, stars: 0, stickers: {}, records: {}, stories: {},
-  stats: { goles: 0, golazos: 0, flags: 0, matches: 0, packs: 0 },
+  stats: { goles: 0, golazos: 0, flags: 0, matches: 0, packs: 0, saves: 0 }, p3d: { player: "messi", wins: {}, best: 0 },
   trophies: {}, days: { last: null, streak: 0, best: 0 }, settings: { sound: true, voice: true },
 });
 let S = load();
@@ -16,7 +16,7 @@ function load() {
     const raw = localStorage.getItem(STORE_KEY);
     if (raw) {
       const d = JSON.parse(raw), base = fresh();
-      return { ...base, ...d, stats: { ...base.stats, ...d.stats }, settings: { ...base.settings, ...d.settings },
+      return { ...base, ...d, stats: { ...base.stats, ...d.stats }, settings: { ...base.settings, ...d.settings }, p3d: { ...base.p3d, ...d.p3d },
         days: { ...base.days, ...d.days }, shirt: { ...base.shirt, ...d.shirt } };
     }
   } catch (e) { /* sin almacenamiento: se juega igual */ }
@@ -70,6 +70,19 @@ const Sfx = (() => {
     whistle: () => { tone(2200, 0, 0.12, "sine", 0.07); tone(2200, 0.18, 0.4, "sine", 0.07); },
     sparkle: () => [1319, 1568, 2093, 2637].forEach((f, i) => tone(f, i * 0.07, 0.2, "sine", 0.07)),
   };
+  // Ruido filtrado: hinchada, golpe del balón y "fush" de las transiciones
+  function burst(dur, f0, f1, vol, q = 0.8, attack = 0.05) {
+    const c = ac(); if (!c) return;
+    const n = Math.floor(c.sampleRate * dur), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), t = c.currentTime;
+    s.buffer = b; f.type = "bandpass"; f.Q.value = q; f.frequency.setValueAtTime(f0, t); f.frequency.linearRampToValueAtTime(f1, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + attack); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f).connect(g).connect(c.destination); s.start(t);
+  }
+  fx.crowd = () => { burst(2.6, 500, 950, 0.5, 0.6, 0.3); burst(2.2, 1100, 1600, 0.22, 0.9, 0.35); fx.golazo(); };
+  fx.kick = () => { tone(130, 0, 0.12, "sine", 0.4); burst(0.09, 900, 300, 0.35, 0.7, 0.005); };
+  fx.whoosh = () => burst(0.35, 400, 1800, 0.16, 1.2, 0.12);
   return { play(n) { if (S.settings.sound) try { fx[n] && fx[n](); } catch (e) {} } };
 })();
 
@@ -230,7 +243,7 @@ function animateBox(svg, to, ms = 700, onFrame) {
 const screen = $("#screen");
 let V = { name: "home" };
 function go(name, params = {}) {
-  Voice.stop();
+  Voice.stop(); M3D.stop();
   $$(".sheet, .overlay").forEach((e) => e.remove());
   V = { name, ...params };
   screen.scrollTop = 0;
@@ -549,11 +562,13 @@ const VIEWS = {
         <span class="chip gold" id="starchip">⭐ ${S.stars}</span><span class="chip" title="Días seguidos jugando">🔥 ${S.days.streak}</span>
         <button class="icon-btn" data-act="go:settings" aria-label="Ajustes">⚙</button></div>
       <div class="tiles">
+        <button class="tile hero v2" data-act="go:penales"><div class="in"><img class="hero3d" src="${HERO3D}" alt=""><div style="display:flex;flex-direction:column;gap:8px"><span class="t">Penales 3D</span><span class="d">Responde, patea y ataja con las leyendas en el estadio.</span></div></div></button>
+        ${tile("go:museo", "🏛️", "Museo 3D", "Conoce a las leyendas de cerca: gíralas y míralas celebrar.", "#7a3fd0", "", "wide")}
+        ${tile("go:vitrina", "🏆", "Vitrina", `${Object.keys(S.trophies).length} de ${TROPHIES.length} trofeos y tus récords`, "#142047")}
         ${tile("go:adventure", "🗺️", "Modo Aventura", `Viaja por el mundo y descubre la historia de cada jugador. Próxima parada: ${flag(stop, "fl")} <b>${esc(cname(stop))}</b>`, "#e8323c",
           `<div class="progress" aria-label="Historias completadas"><i style="width:${(storiesDone / PLAYERS.length) * 100}%"></i></div><span class="d">${storiesDone} de ${PLAYERS.length} historias</span>`, "hero")}
         ${Object.entries(MODES).map(([k, m]) => tile("levels:" + k, m.icon, m.title, m.desc, m.color)).join("")}
-        ${tile("go:album", "📒", "Mi álbum", `${have} de ${total} estampas · ${S.stars >= PACK_COST ? "¡Puedes abrir un sobre!" : `Sobre: ${PACK_COST} ⭐`}`, "#ffc531", "", "gold wide")}
-        ${tile("go:vitrina", "🏆", "Vitrina", `${Object.keys(S.trophies).length} de ${TROPHIES.length} trofeos y tus récords`, "#142047", "", "last")}
+        ${tile("go:album", "📒", "Mi álbum", `${have} de ${total} estampas · ${S.stars >= PACK_COST ? "¡Puedes abrir un sobre!" : `Sobre: ${PACK_COST} ⭐`}`, "#ffc531", "", "gold hero")}
       </div></div>`;
     $$(".tile .d img.fl").forEach((i) => { i.style.cssText = "width:28px;vertical-align:-4px;border-radius:3px;margin:0 2px"; });
   },
@@ -692,7 +707,7 @@ const VIEWS = {
   },
 
   vitrina() {
-    const rows = Object.entries(MODES).flatMap(([k, m]) => m.levels.map(([n], i) => {
+    const rows = LEVELS3D.map(([n], i) => `<tr><td>🥅 Penales 3D</td><td>${n}</td><td class="n">–</td><td class="n">${i ? "" : S.p3d.best || "–"}</td><td class="n">${S.p3d.wins[i] || 0} ganadas</td></tr>`).join("") + Object.entries(MODES).flatMap(([k, m]) => m.levels.map(([n], i) => {
       const r = S.records[recKey(k, i)];
       return `<tr><td>${m.icon} ${esc(m.title)}</td><td>${esc(n)}</td><td class="n">${r ? r.goles + "/" + SHOTS : "–"}</td><td class="n">${r ? r.points : "–"}</td><td class="n">${r ? r.plays : 0}</td></tr>`;
     })).join("");
@@ -820,6 +835,8 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Enter" && e.target.id === "nameInput") ACTIONS.saveProfile();
 });
 addEventListener("resize", () => { if (V.name === "adventure") layoutPins(); });
+
+Object.assign(VIEWS, VIEWS3D); Object.assign(ACTIONS, ACTIONS3D);
 
 // ───────────────────────── Arranque ─────────────────────────
 if (S.name) { touchDay(); go("home"); } else go("hello");

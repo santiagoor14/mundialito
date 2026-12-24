@@ -5,7 +5,7 @@
 
 Uso (desde la carpeta del proyecto): python3 -I tools/build.py
 """
-import json, pathlib
+import base64, json, pathlib
 from PIL import Image, ImageDraw
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -13,11 +13,19 @@ SRC, DIST = ROOT / "src", ROOT / "dist"
 PWA = ROOT / "docs"  # GitHub Pages publica esta carpeta
 PWA.mkdir(parents=True, exist_ok=True)
 
+DIST.mkdir(exist_ok=True)
+# Retratos de los personajes 3D (los genera tools/render_heads.js)
+R3D = ROOT / "assets/built/r3d"
+uri = lambda f: "data:image/webp;base64," + base64.b64encode(f.read_bytes()).decode()
+heads = "const HEADS3D=" + json.dumps({f.stem[2:]: uri(f) for f in sorted(R3D.glob("h-*.webp"))}) + ";\nconst HERO3D=" + json.dumps(uri(R3D / "hero.webp")) + ";\n"
+
 body = (SRC / "shell.html").read_text()
 # Se insertan con funciones para que las barras invertidas del contenido no se interpreten
-for key, text in (("/*STYLE*/", (SRC / "style.css").read_text()),
+for key, text in (("/*STYLE*/", (SRC / "style.css").read_text() + (SRC / "v2.css").read_text()),
                   ("/*ASSETS*/", (ROOT / "assets/built/assets.js").read_text()),
-                  ("/*DATA*/", (SRC / "data.js").read_text()),
+                  ("/*DATA*/", (SRC / "data.js").read_text() + (SRC / "historia.js").read_text()),
+                  ("/*GAME3D*/", (ROOT / "assets/built/game3d.js").read_text().replace("</script", "<\\/script")),
+                  ("/*V2*/", heads + (SRC / "v2.js").read_text()),
                   ("/*APP*/", (SRC / "app.js").read_text())):
     body = body.replace(key, text, 1)
 
@@ -50,7 +58,7 @@ sw_reg = """<script>if("serviceWorker" in navigator){addEventListener("load",()=
               {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
 }, ensure_ascii=False, indent=1))
 
-(PWA / "sw.js").write_text("""const CACHE = "mundialito-v1";
+(PWA / "sw.js").write_text("""const CACHE = "mundialito-v2";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-180.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE))); self.skipWaiting(); });
 self.addEventListener("activate", (e) => {

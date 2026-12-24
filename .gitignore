@@ -3,3 +3,4 @@ dist/
 assets/raw/fetch.log
 __pycache__/
 .claude/
+node_modules/

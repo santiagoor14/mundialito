@@ -1,4 +1,4 @@
-# Mundialito de Leyendas · versión 1
+# Mundialito de Leyendas · versión 2
 
 Juego de fútbol para niños: adivinar jugadores por su foto, banderas y mapa, adivinanzas por pistas
 y un Modo Aventura con la historia de 45 jugadores. Tiene álbum de estampas, sobres, trofeos, récords
@@ -26,9 +26,25 @@ El progreso (álbum, estrellas, récords) se guarda en el navegador de cada disp
 | `tools/focus.json` | Recorte manual de las fotos que no son primer plano |
 | `tools/build_map.py` · `tools/build_assets.py` · `tools/build.py` | Arman el mapa, las imágenes embebidas y el HTML final |
 
+## Versión 2: juegos 3D
+
+| Archivo | Qué contiene |
+| --- | --- |
+| `src3d/src/players.js` | Estilo de cada jugador 3D: piel, peinado, cara, uniforme, dato |
+| `src3d/src/head.js` · `body.js` | Esculpen cabeza, pelo, cuerpo y uniforme por código (three.js) |
+| `src3d/src/anim.js` | Animaciones: correr, patear, celebrar, escorpión… |
+| `src3d/src/stadium.js` · `penalty.js` · `museum.js` | Estadio, tanda de penales y museo |
+| `src/historia.js` | Preguntas de historia y récords |
+| `src/v2.js` · `src/v2.css` | Pantallas de la versión 2 |
+
+Los uniformes son genéricos: colores de cada selección, sin escudos ni marcas oficiales.
+
 ## Volver a armar después de editar
 
 ```bash
+(cd src3d && npm install)   # solo la primera vez
+tools/build.sh              # motor 3D + docs/index.html
+# Solo si cambian fotos, banderas o mapa:
 python3 -I tools/build_assets.py assets/raw assets/built/map.json assets/built/assets.js
 python3 -I tools/build.py
 ```

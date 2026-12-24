@@ -471,5 +471,8 @@ const TROPHIES = [
   { id: "album100", icon: "👑", name: "¡Álbum lleno!", desc: "Pega todas las estampas." },
   { id: "racha3", icon: "🔥", name: "Racha de 3", desc: "Juega 3 días seguidos." },
   { id: "racha7", icon: "🌟", name: "Semana de crack", desc: "Juega 7 días seguidos." },
+  { id: "penales1", icon: "🥅", name: "Rey del penal", desc: "Gana una tanda de Penales 3D." },
+  { id: "manos10", icon: "🧤", name: "Manos de acero", desc: "Ataja 10 penales." },
+  { id: "penales3", icon: "🦂", name: "Leyenda del punto penal", desc: "Gana una tanda en nivel Leyenda." },
   { id: "leyenda", icon: "🏅", name: "Nivel Leyenda", desc: "Gana un partido en nivel Leyenda (6 o más goles)." },
 ];

@@ -1,0 +1,112 @@
+// Tanda de penales 3D. Turno A: responder → apuntar → patear. Turno B: atajar.
+import * as THREE from "three";
+import { sin, cos, PI, abs, max, min, clamp, lerp, ss } from "./util.js";
+import { mount, character, newBall } from "./stage.js";
+import { buildStadium, buildFx, GOAL } from "./stadium.js";
+import { LOOKS } from "./players.js";
+const LV = [{ speed: 1.35, reach: 2.5, fly: 1.65 }, { speed: 2.0, reach: 3.1, fly: 1.2 }, { speed: 2.6, reach: 3.7, fly: .92 }];
+let ST;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+export function penalty(el, opt) {
+  const S = ST || (ST = (() => { const s = buildStadium(); s.fx = buildFx(s.scene); s.ball = newBall(); s.ball.scale.setScalar(1.3); s.scene.add(s.ball); s.aim = new THREE.Group(); const m = new THREE.MeshBasicMaterial({ color: "#ffc531", transparent: true, depthTest: false }); s.aim.add(new THREE.Mesh(new THREE.RingGeometry(.52, .68, 40), m), new THREE.Mesh(new THREE.CircleGeometry(.13, 20), m)); s.aim.renderOrder = 5; s.scene.add(s.aim); return s; })());
+  const lv = LV[opt.level], scene = S.scene, ball = S.ball, aim = S.aim, fx = S.fx, BR = .35, camera = new THREE.PerspectiveCamera(40, 1, .1, 260);
+  const me = character(opt.player), foe = character(opt.rival), foeGK = character("rival"), myGK = character("higuita"), cast = [...new Set([me, foe, foeGK, myGK])];
+  cast.forEach((c) => scene.add(c.root)); let live = true, time = 0, slow = 1, shake = 0, flow = null, cam = { p: new THREE.Vector3(0, 5, 24), l: new THREE.Vector3(0, 2, 0) }, want = null, keeper = foeGK, kx = 0, osc = 0, sway = false, onAim = null, aiming = false;
+  const st = { me: [], foe: [], points: 0, saves: 0, right: 0, round: 0 };
+  const show = (...a) => cast.forEach((c) => { c.root.visible = a.includes(c); });
+  const wait = (s) => new Promise((ok) => { const t = time + s; waits.push([t, ok]); }), waits = [], runs = [];
+  const anim = (dur, fn, real) => new Promise((ok) => runs.push({ t: 0, dur, fn, ok }));
+  const view = (name, snap) => { want = name; if (snap) { const [p, l] = CAM[name](); cam.p.copy(p); cam.l.copy(l); } };
+  const V = (x, y, z) => new THREE.Vector3(x, y, z), por = () => camera.aspect < 1;
+  const CAM = {
+    shoot: () => por() ? [V(1.4, 6.2, 25.5), V(0, 2.6, 0)] : [V(2.4, 6.2, 25), V(.2, .4, 0)],
+    ask: () => { const a = time * .1; return [V(3.2 + sin(a) * .8, 3.1, 24.4), V(por() ? 0 : -1.6, por() ? 1.2 : 2.4, 15)]; },
+    save: () => por() ? [V(1.2, 9.6, -11), V(0, 1.6, 7)] : [V(1.6, 8.2, -9.5), V(0, .9, 6.5)],
+    hero: () => { const a = time * .35, c = heroC.root.position; return [V(c.x + sin(a + .4) * (por() ? 9 : 6.8) * heroD, 2.7, c.z + heroD * cos(sin(a) * .5) * (por() ? 9 : 6.8)), V(c.x, 2.2, c.z)]; },
+    net: () => [V(ball.position.x * .55 + 4.5, 3.4, 8.5), V(ball.position.x * .7, 2.3, -1)],
+  };
+  let heroC = me, heroD = 1;
+  // ── Interfaz ──
+  const ui = document.createElement("div"); ui.className = "g3"; el.append(ui);
+  ui.innerHTML = `<div class="g3-score"><div class="g3-team"><b>${esc(opt.name)}</b><span class="g3-dots" data-k="me"></span></div><div class="g3-num"><i data-n="me">0</i><small>–</small><i data-n="foe">0</i></div><div class="g3-team r"><b>${esc(LOOKS[opt.rival].name.split(" ").pop())}</b><span class="g3-dots" data-k="foe"></span></div></div><div class="g3-tip" hidden></div><div class="g3-zones" hidden>${["Izquierda", "Centro", "Derecha"].map((n, i) => `<button data-z="${i}" aria-label="Lanzarse: ${n}"><span>${"⬅●➡"[i]}</span></button>`).join("")}</div><div class="g3-card" hidden></div><div class="g3-flash"></div>`;
+  const q = (s) => ui.querySelector(s), dots = () => { for (const k of ["me", "foe"]) { const n = max(5, st.me.length, st.foe.length); q(`[data-k=${k}]`).innerHTML = Array.from({ length: n }, (_, i) => `<i class="${st[k][i] === undefined ? "" : st[k][i] ? "ok" : "no"}"></i>`).slice(-7).join(""); q(`[data-n=${k}]`).textContent = st[k].filter(Boolean).length; } }; dots();
+  const tip = (t) => { const e = q(".g3-tip"); e.hidden = !t; e.innerHTML = t || ""; if (t) { e.classList.remove("in"); void e.offsetWidth; e.classList.add("in"); } };
+  const banner = (t, cls = "") => { const b = document.createElement("div"); b.className = "g3-banner " + cls; b.textContent = t; ui.append(b); setTimeout(() => b.remove(), 1900); };
+  const card = (html) => { const c = q(".g3-card"); c.hidden = !html; c.innerHTML = html || ""; if (html) { c.classList.remove("in"); void c.offsetWidth; c.classList.add("in"); } return c; };
+  const click = (sel) => new Promise((ok) => { ui.querySelectorAll(sel).forEach((b) => b.addEventListener("click", () => ok(b), { once: true })); });
+  // ── Apuntar con el dedo o con las flechas ──
+  const ray = new THREE.Raycaster(), pl = new THREE.Plane(V(0, 0, 1), 0), pt = new THREE.Vector2();
+  const toGoal = (e) => { const b = el.getBoundingClientRect(); pt.set((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1); ray.setFromCamera(pt, camera); return ray.ray.intersectPlane(pl, V(0, 0, 0)); };
+  const setAim = (p) => { aim.position.set(clamp(p.x, -6.9, 6.9), clamp(p.y, .45, 4.75), .15); aim.visible = true; };
+  const down = (e) => { if (!onAim || e.target.closest("button")) return; const p = toGoal(e); if (p) { aiming = true; setAim(p); } }, move = (e) => { if (onAim && (aiming || e.pointerType === "mouse")) { const p = toGoal(e); p && setAim(p); } };
+  const up = (e) => { if (!onAim || !aiming) return; aiming = false; const p = toGoal(e); if (!p || abs(p.x) > 9.5 || p.y > 7.5 || p.y < -2.5) { tip("¡Apunta dentro del arco! 🥅"); return; } setAim(p); fire(); };
+  const fire = () => { const f = onAim; onAim = null; f(aim.position.clone().setZ(0)); };
+  const key = (e) => { if (!onAim) return; const d = { ArrowLeft: [-.6, 0], ArrowRight: [.6, 0], ArrowUp: [0, .5], ArrowDown: [0, -.5] }[e.key]; if (d) { setAim(V(aim.position.x + d[0], aim.position.y + d[1], 0)); e.preventDefault(); } else if ((e.key === "Enter" || e.key === " ") && e.target.tagName !== "BUTTON") { e.preventDefault(); fire(); } };
+  el.addEventListener("pointerdown", down); el.addEventListener("pointermove", move); el.addEventListener("pointerup", up); addEventListener("keydown", key);
+  // ── Coreografía ──
+  const place = (c, x, z, ry, clip = "idle") => { c.root.position.set(x, 0, z); c.root.rotation.set(0, ry, 0); c.anim.play(clip); };
+  const setKeeper = (c) => { keeper = c; place(c, 0, .5, 0, "ready"); kx = 0; };
+  const resetBall = () => { ball.position.set(0, BR, GOAL.spot); ball.visible = true; };
+  async function runUp(c) { const x0 = -1.9, z0 = GOAL.spot + 3.6, x1 = -.42, z1 = GOAL.spot + .75; place(c, x0, z0, PI - .42, "run"); await anim(.55, (t) => { c.root.position.set(lerp(x0, x1, t), 0, lerp(z0, z1, t)); }); c.root.rotation.y = PI - .15; c.anim.play("kick"); await wait(.2); opt.sfx("kick"); }
+  // El portero vuela para que sus manos lleguen (o casi) a la pelota
+  function dive(c, tx, ty, reach, dur) {
+    const x0 = c.root.position.x, dx = tx - x0, s = Math.sign(dx) || 1, L = 4.25;
+    if (abs(dx) < 1.3) { if (ty > 3) { c.anim.play("fly"); return anim(dur, (t) => { c.root.position.x = lerp(x0, tx, t) ; c.root.position.y = max(0, ty - L) * 0 + (reach ? max(0, ty - 3.9) : 0) * sin(t * PI * .5) + .25 * sin(t * PI); }); } return anim(dur, (t) => { c.root.position.x = lerp(x0, reach ? tx : x0, t); }); }
+    c.anim.play("fly"); const th = clamp(max(Math.acos(clamp(ty / L, 0, 1)), abs(dx) / L * .9), .5, 1.42), ex = tx - s * sin(th) * L, ey = max(.12, ty - cos(th) * L), k = reach ? 1 : .62;
+    return anim(dur, (t) => { const e = ss(0, 1, t); c.root.rotation.z = -s * th * (reach ? 1 : .92) * e; c.root.position.x = lerp(x0, lerp(x0, ex, k), e); c.root.position.y = lerp(0, ey, e) + .5 * sin(t * PI); });
+  }
+  const land = (c) => { const y = c.root.position.y, r0 = c.root.rotation.z, s = Math.sign(r0); return anim(.35, (t) => { c.root.position.y = lerp(y, abs(r0) > .3 ? .32 : 0, t * t); if (abs(r0) > .3) c.root.rotation.z = lerp(r0, s * 1.5, t); }); };
+  const fly = (to, dur, { bend = 0, arc = .5, onFrame } = {}) => { const a = ball.position.clone(); return anim(dur, (t) => { ball.position.set(lerp(a.x, to.x, t) + bend * sin(t * PI), lerp(a.y, to.y, t) + arc * sin(t * PI), lerp(a.z, to.z, t)); ball.rotation.x -= .45 * slow; ball.rotation.z += bend * .05; fx.trail(ball.position); onFrame && onFrame(t); }); };
+  const drop = (z) => { const p = ball.position.clone(), y = p.y; return anim(.8, (t) => { const b = abs(cos(t * PI * 1.5)) * (1 - t); ball.position.set(p.x, BR + (y - BR) * b, lerp(p.z, z, t)); }); };
+  const deflect = (s, dir) => { const p = ball.position.clone(); return anim(.8, (t) => { ball.position.set(p.x + s * t * 5, max(BR, p.y + 2.6 * t - 7 * t * t), p.z + dir * t * 6); ball.rotation.x += .3; }); };
+
+  async function ask() {
+    show(me, foeGK); setKeeper(foeGK); sway = false; resetBall(); place(me, -1.9, GOAL.spot + 3.6, .35, me.o.keeper ? "idle" : me.o.pose === "ball" || me.o.pose === "thumb" ? "hips" : me.o.pose); view("ask", st.round === 0);
+    const Q = opt.question(), os = [Q.a, ...Q.w].map((t, i) => ({ t, ok: !i })).sort(() => Math.random() - .5);
+    tip(""); const c = card(`<div class="g3-lab">Tiro ${st.me.length + 1} · Responde para cansar al portero</div><h3>${esc(Q.q)}</h3><div class="g3-opts">${os.map((o, i) => `<button class="opt" data-i="${i}">${esc(o.t)}</button>`).join("")}</div>`); opt.say(`${Q.q} ${os.map((o) => o.t).join(", ")}.`);
+    const b = await click(".g3-card .opt"), ok = os[+b.dataset.i].ok; c.querySelectorAll(".opt").forEach((e, i) => { e.classList.add(os[i].ok ? "right" : e === b ? "wrong" : "dim"); e.disabled = true; });
+    opt.sfx(ok ? "ok" : "miss"); if (ok) { st.right++; st.points += 50; me.anim.play("cheer"); foeGK.anim.play("sad"); }
+    c.insertAdjacentHTML("beforeend", `<p class="g3-why">${ok ? "<b>¡Correcto!</b>" : `<b>Era ${esc(Q.a)}.</b>`} ${esc(Q.e)}</p><button class="btn ${ok ? "green" : "blue"} g3-go">${ok ? "¡Portero cansado! A patear ⚽" : "¡Igual puedes patear! ⚽"}</button>`); opt.say(`${ok ? "¡Correcto!" : "Era " + Q.a + "."} ${Q.e}`); c.querySelector(".g3-go").focus({ preventScroll: true }); await click(".g3-go"); card(""); return ok;
+  }
+  async function shoot(tired) {
+    place(me, -1.9, GOAL.spot + 3.6, PI - .3, "idle"); foeGK.anim.play("ready"); view("shoot"); sway = lv.speed * (tired ? .8 : 1.35); osc = Math.random() * 6; opt.sfx("whistle");
+    tip("👆 Toca el arco <b>lejos del portero</b> para patear"); if (!st.round) opt.say("Toca el arco, lejos del portero, para patear"); setAim(V(0, 2.4, 0));
+    const t = await new Promise((ok) => { onAim = ok; }); sway = false; tip(""); const x = foeGK.root.position.x, reach = lv.reach + (tired ? 0 : 1) - (t.y > 3.3 ? .7 : 0), saved = abs(t.x - x) < reach;
+    await runUp(me); aim.visible = false; fx.color(tired ? "#ffb347" : "#bcd8ff"); foeGK.anim.speed = 1; const hot = !saved;
+    dive(foeGK, t.x, t.y, saved, .5); const z = saved ? .75 : 0; await fly(V(t.x, t.y, z), .52, { bend: t.x * .12, arc: .7, onFrame: (p) => { if (p > .45 && slow === 1) { slow = .3; view("net"); } } });
+    if (saved) { opt.sfx("save"); shake = .25; banner("¡La atajó!", "blue"); slow = .5; deflect(Math.sign(t.x - x) || 1, 1); await wait(.35); slow = 1; land(foeGK); me.anim.play("sad"); foeGK.anim.play("fly"); opt.say("¡Uy, la atajó!"); await wait(.9); }
+    else { S.hitNet(t.x, t.y); opt.sfx("goal"); shake = .5; S.hype = 1; flash(); fly(V(t.x, t.y, -1.9 - (1 - t.y / 5) * 1.2), .14, { arc: 0 }).then(() => drop(-2.2)); banner("¡GOOOL!", "gold"); fx.burst(t.x * .5, 4, 3); opt.say("¡Gooool!"); st.points += 100; await wait(.35); slow = 1; land(foeGK); await wait(.6); }
+    st.me.push(!saved); dots(); if (!saved) { heroC = me; heroD = 1; me.root.rotation.y = .1; me.anim.play({ cr7: "spin", mbappe: "cross", pibe: "arms", higuita: "arms", messi: "arms" }[me.id] || "cheer"); show(me, foeGK); fx.burst(me.root.position.x, 5, me.root.position.z); view("hero"); await wait(2.3); } else await wait(.5);
+  }
+  async function save() {
+    show(foe, myGK); setKeeper(myGK); resetBall(); place(foe, -1.9, GOAL.spot + 3.6, PI - .3, "idle"); if (foe === myGK) throw Error("rival"); view("save", true); S.net.visible = false; slow = 1;
+    const col = (Math.random() * 3) | 0; // 0 izquierda de la pantalla
+    const X = [4.9, 0, -4.9][col], Y = [1, 2.3, 3.9][(Math.random() * 3) | 0], trick = opt.level === 2 && Math.random() < .5 ? (col === 1 ? 1 : -1) * 3 * (Math.random() < .5 ? 1 : 1) : 0;
+    let pick = -1, open = false; const z = q(".g3-zones"); z.hidden = false; z.className = "g3-zones"; tip("🧤 ¡Mira el balón y toca el lado al que va!"); if (!st.round) opt.say("Ahora ataja tú. Mira el balón y toca el lado al que va.");
+    z.onclick = (e) => { const b = e.target.closest("button"); if (!b) return; if (!open) { if (pick < 0) tip("✋ ¡Espera a que patee!"); return; } if (pick < 0) { pick = +b.dataset.z; b.classList.add("on"); opt.sfx("tap"); const s = pick === col; dive(myGK, s ? X : [4.9, 0, -4.9][pick], s ? Y : 2, true, .32); } };
+    await wait(1.1 + Math.random() * 1.1); opt.sfx("whistle"); await wait(.45); await runUp(foe); open = true; z.classList.add("live"); tip("¡AHORA!"); fx.color("#ff8f6b");
+    let done = false; await fly(V(X, Y, .9), lv.fly, { arc: .9, bend: trick, onFrame: (p) => { if (p > .8) slow = .55; } }); open = false; z.hidden = true; tip("");
+    const saved = pick === col, wide = !saved && st.round >= 7; // tras 3 rondas de muerte súbita el rival falla: la tanda no se eterniza
+    if (wide) { opt.sfx("save"); S.hype = 1; banner("¡La mandó afuera!", "gold"); opt.say("¡La mandó afuera!"); fly(V(X * 1.3, 9, -9), .5, { arc: 0 }); await wait(.5); slow = 1; if (pick >= 0) land(myGK); foe.anim.play("sad"); }
+    else if (saved) { opt.sfx("save"); S.hype = 1; shake = .35; flash(); banner("¡ATAJADÓN!", "gold"); opt.say("¡Atajadón!"); st.points += 100; st.saves++; deflect(X ? Math.sign(X) : 1, 1); await wait(.4); slow = 1; land(myGK); foe.anim.play("sad"); }
+    else { opt.sfx("miss"); banner("Gol del rival", "blue"); opt.say(pick < 0 ? "¡Muy rápido! La próxima la atajas." : "¡Casi! La próxima es tuya."); fly(V(X, Y, -2.2), .2, { arc: 0 }); await wait(.4); slow = 1; if (pick >= 0) land(myGK); foe.anim.play("cheer"); }
+    st.foe.push(!saved && !wide); dots(); await wait(1.1); if (saved) { place(myGK, 0, 1.4, 0, "cheer"); heroC = myGK; heroD = 1; view("hero", true); S.net.visible = true; ball.visible = false; fx.burst(0, 5, 2); await wait(1.9); } S.net.visible = true;
+  }
+  const flash = () => { const f = q(".g3-flash"); f.classList.remove("on"); void f.offsetWidth; f.classList.add("on"); };
+  async function game() {
+    resetBall(); aim.visible = false; S.net.visible = true;
+    for (;;) { const ok = await ask(); await shoot(ok); await save(); st.round++; const a = st.me.filter(Boolean).length, b = st.foe.filter(Boolean).length; if (st.round >= 5 && a !== b) { st.win = a > b; st.a = a; st.b = b; break; } if (st.round >= 5) { banner("¡Muerte súbita!", "gold"); opt.say("¡Empate! El próximo gol decide."); await wait(1.6); } }
+    show(me); ball.visible = false; place(me, 0, 8, 0, st.win ? "cheer" : "wave"); heroC = me; view("hero", true); if (st.win) { S.hype = 1.6; opt.sfx("goal"); fx.burst(0, 6, 9); wait(1).then(() => fx.burst(0, 6, 9)); }
+    opt.onDone(st, ui, card);
+  }
+  mount(el, { scene, camera, resize(w, h) { const a = w / h; camera.fov = clamp(2 * Math.atan(Math.tan(.39) / a) * 180 / PI, 40, 78); }, tick(rdt) {
+    if (!live) return; const dt = rdt * slow; time += dt;
+    for (let i = waits.length; i--;) if (waits[i][0] <= time) waits.splice(i, 1)[0][1]();
+    for (const r of [...runs]) { r.t += dt; const p = min(1, r.t / r.dur); r.fn(p); if (p >= 1) { runs.splice(runs.indexOf(r), 1); r.ok(); } }
+    if (sway) { osc += dt * sway; keeper.root.position.x = 4.3 * sin(osc); } cast.forEach((c) => { if (c.root.visible) c.anim.update(dt); });
+    if (aim.visible) aim.scale.setScalar(1 + .1 * sin(time * 7));
+    S.tick(dt); fx.tick(dt); const [p, l] = CAM[want](), k = 1 - Math.exp(-rdt * 4); cam.p.lerp(p, k); cam.l.lerp(l, k); shake = max(0, shake - rdt); camera.position.copy(cam.p); if (shake) camera.position.add(V((Math.random() - .5) * shake * .5, (Math.random() - .5) * shake * .5, 0)); camera.lookAt(cam.l);
+  }, dispose() { live = false; el.removeEventListener("pointerdown", down); el.removeEventListener("pointermove", move); el.removeEventListener("pointerup", up); removeEventListener("keydown", key); cast.forEach((c) => c.root.removeFromParent()); ui.remove(); } });
+  el.keeperX = () => foeGK.root.position.x; // lo usan las pruebas automáticas
+  view("ask", true); game(); return st;
+}
