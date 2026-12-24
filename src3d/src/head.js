@@ -156,7 +156,7 @@ const HAIR = {
     return new THREE.Mesh(merge(G), hairMat(o.hair, "strand", [2, 1], .7));
   },
   higuita(o, R, mask, r) {
-    const G = [tint(shell(R, mask, (x, y) => .1 + .06 * ss(-.2, .4, y)), .7)];
+    const G = [tint(shell(R, mask, (x, y) => .1 + .06 * ss(-.2, .4, y)), .3)];
     for (const d of fib(820)) {
       const [x, y, z] = d; const back = z < -.05 && y > -.7; if (mask(x, y, z) < .55 && !back) continue;
       const fr = ss(.35, .85, z), low = ss(.5, -.4, y);

@@ -29,7 +29,7 @@ for key, text in (("/*STYLE*/", (SRC / "style.css").read_text() + (SRC / "v2.css
                   ("/*APP*/", (SRC / "app.js").read_text())):
     body = body.replace(key, text, 1)
 
-(DIST / "artifact.html").write_text(body)
+(DIST / "artifact.html").write_text('<!DOCTYPE html>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' + body)
 
 head = """<!doctype html>
 <html lang="es">
