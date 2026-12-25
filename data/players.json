@@ -1,0 +1,1002 @@
+[
+ {
+  "n": 1,
+  "id": "pibe",
+  "name": "Carlos \"El Pibe\" Valderrama",
+  "short": "Valderrama",
+  "country": "co",
+  "number": 10,
+  "pos": "MED",
+  "image": "assets/players/001_valderrama.png"
+ },
+ {
+  "n": 2,
+  "id": "higuita",
+  "name": "René Higuita",
+  "short": "Higuita",
+  "country": "co",
+  "number": 1,
+  "pos": "POR",
+  "image": "assets/players/002_higuita.png"
+ },
+ {
+  "n": 3,
+  "id": "james",
+  "name": "James Rodríguez",
+  "short": "James",
+  "country": "co",
+  "number": 10,
+  "pos": "MED",
+  "image": "assets/players/003_james.png"
+ },
+ {
+  "n": 4,
+  "id": "lucho",
+  "name": "Luis Díaz",
+  "short": "Luis Díaz",
+  "country": "co",
+  "number": 7,
+  "pos": "DEL",
+  "image": "assets/players/004_luis_diaz.png"
+ },
+ {
+  "n": 5,
+  "id": "falcao",
+  "name": "Radamel Falcao",
+  "short": "Falcao",
+  "country": "co",
+  "number": 9,
+  "pos": "DEL",
+  "image": "assets/players/005_falcao.png"
+ },
+ {
+  "n": 6,
+  "id": "cuadrado",
+  "name": "Juan Guillermo Cuadrado",
+  "short": "Cuadrado",
+  "country": "co",
+  "number": 11,
+  "pos": "MED",
+  "image": "assets/players/006_cuadrado.png"
+ },
+ {
+  "n": 7,
+  "id": "asprilla",
+  "name": "Faustino Asprilla",
+  "short": "Asprilla",
+  "country": "co",
+  "number": 11,
+  "pos": "DEL",
+  "image": "assets/players/007_asprilla.png"
+ },
+ {
+  "n": 8,
+  "id": "rincon",
+  "name": "Freddy Rincón",
+  "short": "Rincón",
+  "country": "co",
+  "number": 19,
+  "pos": "MED",
+  "image": "assets/players/008_rincon.png"
+ },
+ {
+  "n": 9,
+  "id": "cordoba",
+  "name": "Iván Ramiro Córdoba",
+  "short": "Córdoba",
+  "country": "co",
+  "number": 2,
+  "pos": "DEF",
+  "image": "assets/players/009_cordoba.png"
+ },
+ {
+  "n": 10,
+  "id": "yepes",
+  "name": "Mario Yepes",
+  "short": "Yepes",
+  "country": "co",
+  "number": 3,
+  "pos": "DEF",
+  "image": "assets/players/010_yepes.png"
+ },
+ {
+  "n": 11,
+  "id": "ospina",
+  "name": "David Ospina",
+  "short": "Ospina",
+  "country": "co",
+  "number": 1,
+  "pos": "POR",
+  "image": "assets/players/011_ospina.png"
+ },
+ {
+  "n": 12,
+  "id": "coll",
+  "name": "Marcos Coll",
+  "short": "Coll",
+  "country": "co",
+  "number": 1,
+  "pos": "POR",
+  "image": "assets/players/012_coll.png"
+ },
+ {
+  "n": 13,
+  "id": "linda",
+  "name": "Linda Caicedo",
+  "short": "Linda Caicedo",
+  "country": "co",
+  "number": 18,
+  "pos": "DEL",
+  "image": "assets/players/013_linda_caicedo.png"
+ },
+ {
+  "n": 14,
+  "id": "messi",
+  "name": "Lionel Messi",
+  "short": "Messi",
+  "country": "ar",
+  "number": 10,
+  "pos": "DEL",
+  "image": "assets/players/014_messi.png"
+ },
+ {
+  "n": 15,
+  "id": "maradona",
+  "name": "Diego Maradona",
+  "short": "Maradona",
+  "country": "ar",
+  "number": 10,
+  "pos": "MED",
+  "image": "assets/players/015_maradona.png"
+ },
+ {
+  "n": 16,
+  "id": "dimaria",
+  "name": "Ángel Di María",
+  "short": "Di María",
+  "country": "ar",
+  "number": 11,
+  "pos": "DEL",
+  "image": "assets/players/016_di_maria.png"
+ },
+ {
+  "n": 17,
+  "id": "julian",
+  "name": "Julián Álvarez",
+  "short": "Julián Álvarez",
+  "country": "ar",
+  "number": 9,
+  "pos": "DEL",
+  "image": "assets/players/017_julian_alvarez.png"
+ },
+ {
+  "n": 18,
+  "id": "dibu",
+  "name": "Emiliano \"Dibu\" Martínez",
+  "short": "Dibu Martínez",
+  "country": "ar",
+  "number": 23,
+  "pos": "POR",
+  "image": "assets/players/018_dibu_martinez.png"
+ },
+ {
+  "n": 19,
+  "id": "distefano",
+  "name": "Alfredo Di Stéfano",
+  "short": "Di Stéfano",
+  "country": "ar",
+  "number": 9,
+  "pos": "DEL",
+  "image": "assets/players/019_di_stefano.png"
+ },
+ {
+  "n": 20,
+  "id": "batistuta",
+  "name": "Gabriel Batistuta",
+  "short": "Batistuta",
+  "country": "ar",
+  "number": 9,
+  "pos": "DEL",
+  "image": "assets/players/020_batistuta.png"
+ },
+ {
+  "n": 21,
+  "id": "kempes",
+  "name": "Mario Kempes",
+  "short": "Kempes",
+  "country": "ar",
+  "number": 10,
+  "pos": "DEL",
+  "image": "assets/players/021_kempes.png"
+ },
+ {
+  "n": 22,
+  "id": "riquelme",
+  "name": "Juan Román Riquelme",
+  "short": "Riquelme",
+  "country": "ar",
+  "number": 10,
+  "pos": "MED",
+  "image": "assets/players/022_riquelme.png"
+ },
+ {
+  "n": 23,
+  "id": "passarella",
+  "name": "Daniel Passarella",
+  "short": "Passarella",
+  "country": "ar",
+  "number": 2,
+  "pos": "DEF",
+  "image": "assets/players/023_passarella.png"
+ },
+ {
+  "n": 24,
+  "id": "pele",
+  "name": "Pelé",
+  "short": "Pelé",
+  "country": "br",
+  "number": 10,
+  "pos": "DEL",
+  "image": "assets/players/024_pele.png"
+ },
+ {
+  "n": 25,
+  "id": "neymar",
+  "name": "Neymar",
+  "short": "Neymar",
+  "country": "br",
+  "number": 10,
+  "pos": "DEL",
+  "image": "assets/players/025_neymar.png"
+ },
+ {
+  "n": 26,
+  "id": "vini",
+  "name": "Vinícius Júnior",
+  "short": "Vinícius",
+  "country": "br",
+  "number": 7,
+  "pos": "DEL",
+  "image": "assets/players/026_vinicius.png"
+ },
+ {
+  "n": 27,
+  "id": "ronaldo9",
+  "name": "Ronaldo Nazário",
+  "short": "Ronaldo Nazário",
+  "country": "br",
+  "number": 9,
+  "pos": "DEL",
+  "image": "assets/players/027_ronaldo_nazario.png"
+ },
+ {
+  "n": 28,
+  "id": "ronaldinho",
+  "name": "Ronaldinho",
+  "short": "Ronaldinho",
+  "country": "br",
+  "number": 10,
+  "pos": "MED",
+  "image": "assets/players/028_ronaldinho.png"
+ },
+ {
+  "n": 29,
+  "id": "garrincha",
+  "name": "Garrincha",
+  "short": "Garrincha",
+  "country": "br",
+  "number": 7,
+  "pos": "DEL",
+  "image": "assets/players/029_garrincha.png"
+ },
+ {
+  "n": 30,
+  "id": "romario",
+  "name": "Romário",
+  "short": "Romário",
+  "country": "br",
+  "number": 11,
+  "pos": "DEL",
+  "image": "assets/players/030_romario.png"
+ },
+ {
+  "n": 31,
+  "id": "rivaldo",
+  "name": "Rivaldo",
+  "short": "Rivaldo",
+  "country": "br",
+  "number": 10,
+  "pos": "DEL",
+  "image": "assets/players/031_rivaldo.png"
+ },
+ {
+  "n": 32,
+  "id": "kaka",
+  "name": "Kaká",
+  "short": "Kaká",
+  "country": "br",
+  "number": 10,
+  "pos": "MED",
+  "image": "assets/players/032_kaka.png"
+ },
+ {
+  "n": 33,
+  "id": "robertocarlos",
+  "name": "Roberto Carlos",
+  "short": "Roberto Carlos",
+  "country": "br",
+  "number": 6,
+  "pos": "DEF",
+  "image": "assets/players/033_roberto_carlos.png"
+ },
+ {
+  "n": 34,
+  "id": "cafu",
+  "name": "Cafú",
+  "short": "Cafú",
+  "country": "br",
+  "number": 2,
+  "pos": "DEF",
+  "image": "assets/players/034_cafu.png"
+ },
+ {
+  "n": 35,
+  "id": "socrates",
+  "name": "Sócrates",
+  "short": "Sócrates",
+  "country": "br",
+  "number": 8,
+  "pos": "MED",
+  "image": "assets/players/035_socrates.png"
+ },
+ {
+  "n": 36,
+  "id": "marta",
+  "name": "Marta",
+  "short": "Marta",
+  "country": "br",
+  "number": 10,
+  "pos": "DEL",
+  "image": "assets/players/036_marta.png"
+ },
+ {
+  "n": 37,
+  "id": "suarez",
+  "name": "Luis Suárez",
+  "short": "Suárez",
+  "country": "uy",
+  "number": 9,
+  "pos": "DEL",
+  "image": "assets/players/037_suarez.png"
+ },
+ {
+  "n": 38,
+  "id": "valverde",
+  "name": "Federico Valverde",
+  "short": "Valverde",
+  "country": "uy",
+  "number": 15,
+  "pos": "MED",
+  "image": "assets/players/038_valverde.png"
+ },
+ {
+  "n": 39,
+  "id": "forlan",
+  "name": "Diego Forlán",
+  "short": "Forlán",
+  "country": "uy",
+  "number": 10,
+  "pos": "DEL",
+  "image": "assets/players/039_forlan.png"
+ },
+ {
+  "n": 40,
+  "id": "cavani",
+  "name": "Edinson Cavani",
+  "short": "Cavani",
+  "country": "uy",
+  "number": 21,
+  "pos": "DEL",
+  "image": "assets/players/040_cavani.png"
+ },
+ {
+  "n": 41,
+  "id": "varela",
+  "name": "Obdulio Varela",
+  "short": "Obdulio Varela",
+  "country": "uy",
+  "number": 5,
+  "pos": "MED",
+  "image": "assets/players/041_obdulio_varela.png"
+ },
+ {
+  "n": 42,
+  "id": "alexis",
+  "name": "Alexis Sánchez",
+  "short": "Alexis",
+  "country": "cl",
+  "number": 7,
+  "pos": "DEL",
+  "image": "assets/players/042_alexis.png"
+ },
+ {
+  "n": 43,
+  "id": "zamorano",
+  "name": "Iván Zamorano",
+  "short": "Zamorano",
+  "country": "cl",
+  "number": 9,
+  "pos": "DEL",
+  "image": "assets/players/043_zamorano.png"
+ },
+ {
+  "n": 44,
+  "id": "enner",
+  "name": "Enner Valencia",
+  "short": "Enner Valencia",
+  "country": "ec",
+  "number": 13,
+  "pos": "DEL",
+  "image": "assets/players/044_enner_valencia.png"
+ },
+ {
+  "n": 45,
+  "id": "chilavert",
+  "name": "José Luis Chilavert",
+  "short": "Chilavert",
+  "country": "py",
+  "number": 1,
+  "pos": "POR",
+  "image": "assets/players/045_chilavert.png"
+ },
+ {
+  "n": 46,
+  "id": "cubillas",
+  "name": "Teófilo Cubillas",
+  "short": "Cubillas",
+  "country": "pe",
+  "number": 10,
+  "pos": "MED",
+  "image": "assets/players/046_cubillas.png"
+ },
+ {
+  "n": 47,
+  "id": "chicharito",
+  "name": "Javier \"Chicharito\" Hernández",
+  "short": "Chicharito",
+  "country": "mx",
+  "number": 14,
+  "pos": "DEL",
+  "image": "assets/players/047_chicharito.png"
+ },
+ {
+  "n": 48,
+  "id": "ochoa",
+  "name": "Guillermo Ochoa",
+  "short": "Ochoa",
+  "country": "mx",
+  "number": 13,
+  "pos": "POR",
+  "image": "assets/players/048_ochoa.png"
+ },
+ {
+  "n": 49,
+  "id": "hugo",
+  "name": "Hugo Sánchez",
+  "short": "Hugo Sánchez",
+  "country": "mx",
+  "number": 9,
+  "pos": "DEL",
+  "image": "assets/players/049_hugo_sanchez.png"
+ },
+ {
+  "n": 50,
+  "id": "pulisic",
+  "name": "Christian Pulisic",
+  "short": "Pulisic",
+  "country": "us",
+  "number": 10,
+  "pos": "DEL",
+  "image": "assets/players/050_pulisic.png"
+ },
+ {
+  "n": 51,
+  "id": "keylor",
+  "name": "Keylor Navas",
+  "short": "Keylor Navas",
+  "country": "cr",
+  "number": 1,
+  "pos": "POR",
+  "image": "assets/players/051_keylor_navas.png"
+ },
+ {
+  "n": 52,
+  "id": "cr7",
+  "name": "Cristiano Ronaldo",
+  "short": "Cristiano",
+  "country": "pt",
+  "number": 7,
+  "pos": "DEL",
+  "image": "assets/players/052_cristiano.png"
+ },
+ {
+  "n": 53,
+  "id": "eusebio",
+  "name": "Eusébio",
+  "short": "Eusébio",
+  "country": "pt",
+  "number": 13,
+  "pos": "DEL",
+  "image": "assets/players/053_eusebio.png"
+ },
+ {
+  "n": 54,
+  "id": "figo",
+  "name": "Luís Figo",
+  "short": "Figo",
+  "country": "pt",
+  "number": 7,
+  "pos": "MED",
+  "image": "assets/players/054_figo.png"
+ },
+ {
+  "n": 55,
+  "id": "mbappe",
+  "name": "Kylian Mbappé",
+  "short": "Mbappé",
+  "country": "fr",
+  "number": 10,
+  "pos": "DEL",
+  "image": "assets/players/055_mbappe.png"
+ },
+ {
+  "n": 56,
+  "id": "zidane",
+  "name": "Zinedine Zidane",
+  "short": "Zidane",
+  "country": "fr",
+  "number": 10,
+  "pos": "MED",
+  "image": "assets/players/056_zidane.png"
+ },
+ {
+  "n": 57,
+  "id": "griezmann",
+  "name": "Antoine Griezmann",
+  "short": "Griezmann",
+  "country": "fr",
+  "number": 7,
+  "pos": "DEL",
+  "image": "assets/players/057_griezmann.png"
+ },
+ {
+  "n": 58,
+  "id": "platini",
+  "name": "Michel Platini",
+  "short": "Platini",
+  "country": "fr",
+  "number": 10,
+  "pos": "MED",
+  "image": "assets/players/058_platini.png"
+ },
+ {
+  "n": 59,
+  "id": "henry",
+  "name": "Thierry Henry",
+  "short": "Henry",
+  "country": "fr",
+  "number": 12,
+  "pos": "DEL",
+  "image": "assets/players/059_henry.png"
+ },
+ {
+  "n": 60,
+  "id": "fontaine",
+  "name": "Just Fontaine",
+  "short": "Fontaine",
+  "country": "fr",
+  "number": 17,
+  "pos": "DEL",
+  "image": "assets/players/060_fontaine.png"
+ },
+ {
+  "n": 61,
+  "id": "yamal",
+  "name": "Lamine Yamal",
+  "short": "Yamal",
+  "country": "es",
+  "number": 19,
+  "pos": "DEL",
+  "image": "assets/players/061_yamal.png"
+ },
+ {
+  "n": 62,
+  "id": "iniesta",
+  "name": "Andrés Iniesta",
+  "short": "Iniesta",
+  "country": "es",
+  "number": 6,
+  "pos": "MED",
+  "image": "assets/players/062_iniesta.png"
+ },
+ {
+  "n": 63,
+  "id": "casillas",
+  "name": "Iker Casillas",
+  "short": "Casillas",
+  "country": "es",
+  "number": 1,
+  "pos": "POR",
+  "image": "assets/players/063_casillas.png"
+ },
+ {
+  "n": 64,
+  "id": "xavi",
+  "name": "Xavi Hernández",
+  "short": "Xavi",
+  "country": "es",
+  "number": 8,
+  "pos": "MED",
+  "image": "assets/players/064_xavi.png"
+ },
+ {
+  "n": 65,
+  "id": "ramos",
+  "name": "Sergio Ramos",
+  "short": "Sergio Ramos",
+  "country": "es",
+  "number": 15,
+  "pos": "DEF",
+  "image": "assets/players/065_sergio_ramos.png"
+ },
+ {
+  "n": 66,
+  "id": "alexia",
+  "name": "Alexia Putellas",
+  "short": "Alexia Putellas",
+  "country": "es",
+  "number": 11,
+  "pos": "MED",
+  "image": "assets/players/066_alexia_putellas.png"
+ },
+ {
+  "n": 67,
+  "id": "kane",
+  "name": "Harry Kane",
+  "short": "Harry Kane",
+  "country": "gb-eng",
+  "number": 9,
+  "pos": "DEL",
+  "image": "assets/players/067_harry_kane.png"
+ },
+ {
+  "n": 68,
+  "id": "bellingham",
+  "name": "Jude Bellingham",
+  "short": "Bellingham",
+  "country": "gb-eng",
+  "number": 10,
+  "pos": "MED",
+  "image": "assets/players/068_bellingham.png"
+ },
+ {
+  "n": 69,
+  "id": "charlton",
+  "name": "Bobby Charlton",
+  "short": "Bobby Charlton",
+  "country": "gb-eng",
+  "number": 9,
+  "pos": "MED",
+  "image": "assets/players/069_bobby_charlton.png"
+ },
+ {
+  "n": 70,
+  "id": "beckham",
+  "name": "David Beckham",
+  "short": "Beckham",
+  "country": "gb-eng",
+  "number": 7,
+  "pos": "MED",
+  "image": "assets/players/070_beckham.png"
+ },
+ {
+  "n": 71,
+  "id": "banks",
+  "name": "Gordon Banks",
+  "short": "Gordon Banks",
+  "country": "gb-eng",
+  "number": 1,
+  "pos": "POR",
+  "image": "assets/players/071_gordon_banks.png"
+ },
+ {
+  "n": 72,
+  "id": "neuer",
+  "name": "Manuel Neuer",
+  "short": "Neuer",
+  "country": "de",
+  "number": 1,
+  "pos": "POR",
+  "image": "assets/players/072_neuer.png"
+ },
+ {
+  "n": 73,
+  "id": "beckenbauer",
+  "name": "Franz Beckenbauer",
+  "short": "Beckenbauer",
+  "country": "de",
+  "number": 5,
+  "pos": "DEF",
+  "image": "assets/players/073_beckenbauer.png"
+ },
+ {
+  "n": 74,
+  "id": "muller",
+  "name": "Gerd Müller",
+  "short": "Gerd Müller",
+  "country": "de",
+  "number": 9,
+  "pos": "DEL",
+  "image": "assets/players/074_gerd_muller.png"
+ },
+ {
+  "n": 75,
+  "id": "klose",
+  "name": "Miroslav Klose",
+  "short": "Klose",
+  "country": "de",
+  "number": 11,
+  "pos": "DEL",
+  "image": "assets/players/075_klose.png"
+ },
+ {
+  "n": 76,
+  "id": "buffon",
+  "name": "Gianluigi Buffon",
+  "short": "Buffon",
+  "country": "it",
+  "number": 1,
+  "pos": "POR",
+  "image": "assets/players/076_buffon.png"
+ },
+ {
+  "n": 77,
+  "id": "maldini",
+  "name": "Paolo Maldini",
+  "short": "Maldini",
+  "country": "it",
+  "number": 3,
+  "pos": "DEF",
+  "image": "assets/players/077_maldini.png"
+ },
+ {
+  "n": 78,
+  "id": "baggio",
+  "name": "Roberto Baggio",
+  "short": "Baggio",
+  "country": "it",
+  "number": 10,
+  "pos": "DEL",
+  "image": "assets/players/078_baggio.png"
+ },
+ {
+  "n": 79,
+  "id": "pirlo",
+  "name": "Andrea Pirlo",
+  "short": "Pirlo",
+  "country": "it",
+  "number": 21,
+  "pos": "MED",
+  "image": "assets/players/079_pirlo.png"
+ },
+ {
+  "n": 80,
+  "id": "cruyff",
+  "name": "Johan Cruyff",
+  "short": "Cruyff",
+  "country": "nl",
+  "number": 14,
+  "pos": "DEL",
+  "image": "assets/players/080_cruyff.png"
+ },
+ {
+  "n": 81,
+  "id": "vandijk",
+  "name": "Virgil van Dijk",
+  "short": "Van Dijk",
+  "country": "nl",
+  "number": 4,
+  "pos": "DEF",
+  "image": "assets/players/081_van_dijk.png"
+ },
+ {
+  "n": 82,
+  "id": "vanbasten",
+  "name": "Marco van Basten",
+  "short": "Van Basten",
+  "country": "nl",
+  "number": 9,
+  "pos": "DEL",
+  "image": "assets/players/082_van_basten.png"
+ },
+ {
+  "n": 83,
+  "id": "robben",
+  "name": "Arjen Robben",
+  "short": "Robben",
+  "country": "nl",
+  "number": 11,
+  "pos": "DEL",
+  "image": "assets/players/083_robben.png"
+ },
+ {
+  "n": 84,
+  "id": "haaland",
+  "name": "Erling Haaland",
+  "short": "Haaland",
+  "country": "no",
+  "number": 9,
+  "pos": "DEL",
+  "image": "assets/players/084_haaland.png"
+ },
+ {
+  "n": 85,
+  "id": "modric",
+  "name": "Luka Modrić",
+  "short": "Modrić",
+  "country": "hr",
+  "number": 10,
+  "pos": "MED",
+  "image": "assets/players/085_modric.png"
+ },
+ {
+  "n": 86,
+  "id": "debruyne",
+  "name": "Kevin De Bruyne",
+  "short": "De Bruyne",
+  "country": "be",
+  "number": 7,
+  "pos": "MED",
+  "image": "assets/players/086_de_bruyne.png"
+ },
+ {
+  "n": 87,
+  "id": "lewandowski",
+  "name": "Robert Lewandowski",
+  "short": "Lewandowski",
+  "country": "pl",
+  "number": 9,
+  "pos": "DEL",
+  "image": "assets/players/087_lewandowski.png"
+ },
+ {
+  "n": 88,
+  "id": "puskas",
+  "name": "Ferenc Puskás",
+  "short": "Puskás",
+  "country": "hu",
+  "number": 10,
+  "pos": "DEL",
+  "image": "assets/players/088_puskas.png"
+ },
+ {
+  "n": 89,
+  "id": "yashin",
+  "name": "Lev Yashin",
+  "short": "Yashin",
+  "country": "su",
+  "number": 1,
+  "pos": "POR",
+  "image": "assets/players/089_yashin.png"
+ },
+ {
+  "n": 90,
+  "id": "stoichkov",
+  "name": "Hristo Stoichkov",
+  "short": "Stoichkov",
+  "country": "bg",
+  "number": 8,
+  "pos": "DEL",
+  "image": "assets/players/090_stoichkov.png"
+ },
+ {
+  "n": 91,
+  "id": "zlatan",
+  "name": "Zlatan Ibrahimović",
+  "short": "Zlatan",
+  "country": "se",
+  "number": 10,
+  "pos": "DEL",
+  "image": "assets/players/091_zlatan.png"
+ },
+ {
+  "n": 92,
+  "id": "salah",
+  "name": "Mohamed Salah",
+  "short": "Salah",
+  "country": "eg",
+  "number": 10,
+  "pos": "DEL",
+  "image": "assets/players/092_salah.png"
+ },
+ {
+  "n": 93,
+  "id": "mane",
+  "name": "Sadio Mané",
+  "short": "Mané",
+  "country": "sn",
+  "number": 10,
+  "pos": "DEL",
+  "image": "assets/players/093_mane.png"
+ },
+ {
+  "n": 94,
+  "id": "hakimi",
+  "name": "Achraf Hakimi",
+  "short": "Hakimi",
+  "country": "ma",
+  "number": 2,
+  "pos": "DEF",
+  "image": "assets/players/094_hakimi.png"
+ },
+ {
+  "n": 95,
+  "id": "etoo",
+  "name": "Samuel Eto'o",
+  "short": "Eto'o",
+  "country": "cm",
+  "number": 9,
+  "pos": "DEL",
+  "image": "assets/players/095_eto_o.png"
+ },
+ {
+  "n": 96,
+  "id": "milla",
+  "name": "Roger Milla",
+  "short": "Milla",
+  "country": "cm",
+  "number": 9,
+  "pos": "DEL",
+  "image": "assets/players/096_milla.png"
+ },
+ {
+  "n": 97,
+  "id": "drogba",
+  "name": "Didier Drogba",
+  "short": "Drogba",
+  "country": "ci",
+  "number": 11,
+  "pos": "DEL",
+  "image": "assets/players/097_drogba.png"
+ },
+ {
+  "n": 98,
+  "id": "weah",
+  "name": "George Weah",
+  "short": "Weah",
+  "country": "lr",
+  "number": 14,
+  "pos": "DEL",
+  "image": "assets/players/098_weah.png"
+ },
+ {
+  "n": 99,
+  "id": "son",
+  "name": "Son Heung-min",
+  "short": "Son",
+  "country": "kr",
+  "number": 7,
+  "pos": "DEL",
+  "image": "assets/players/099_son.png"
+ },
+ {
+  "n": 100,
+  "id": "mitoma",
+  "name": "Kaoru Mitoma",
+  "short": "Mitoma",
+  "country": "jp",
+  "number": 7,
+  "pos": "DEL",
+  "image": "assets/players/100_mitoma.png"
+ }
+]

@@ -1,0 +1,101 @@
+# nombre | nombre corto | país | dorsal | posición | id del juego
+Carlos "El Pibe" Valderrama|Valderrama|co|10|MED|pibe
+René Higuita|Higuita|co|1|POR|higuita
+James Rodríguez|James|co|10|MED|james
+Luis Díaz|Luis Díaz|co|7|DEL|lucho
+Radamel Falcao|Falcao|co|9|DEL|falcao
+Juan Guillermo Cuadrado|Cuadrado|co|11|MED|cuadrado
+Faustino Asprilla|Asprilla|co|11|DEL|asprilla
+Freddy Rincón|Rincón|co|19|MED|rincon
+Iván Ramiro Córdoba|Córdoba|co|2|DEF|cordoba
+Mario Yepes|Yepes|co|3|DEF|yepes
+David Ospina|Ospina|co|1|POR|ospina
+Marcos Coll|Coll|co|1|POR|coll
+Linda Caicedo|Linda Caicedo|co|18|DEL|linda
+Lionel Messi|Messi|ar|10|DEL|messi
+Diego Maradona|Maradona|ar|10|MED|maradona
+Ángel Di María|Di María|ar|11|DEL|dimaria
+Julián Álvarez|Julián Álvarez|ar|9|DEL|julian
+Emiliano "Dibu" Martínez|Dibu Martínez|ar|23|POR|dibu
+Alfredo Di Stéfano|Di Stéfano|ar|9|DEL|distefano
+Gabriel Batistuta|Batistuta|ar|9|DEL|batistuta
+Mario Kempes|Kempes|ar|10|DEL|kempes
+Juan Román Riquelme|Riquelme|ar|10|MED|riquelme
+Daniel Passarella|Passarella|ar|2|DEF|passarella
+Pelé|Pelé|br|10|DEL|pele
+Neymar|Neymar|br|10|DEL|neymar
+Vinícius Júnior|Vinícius|br|7|DEL|vini
+Ronaldo Nazário|Ronaldo Nazário|br|9|DEL|ronaldo9
+Ronaldinho|Ronaldinho|br|10|MED|ronaldinho
+Garrincha|Garrincha|br|7|DEL|garrincha
+Romário|Romário|br|11|DEL|romario
+Rivaldo|Rivaldo|br|10|DEL|rivaldo
+Kaká|Kaká|br|10|MED|kaka
+Roberto Carlos|Roberto Carlos|br|6|DEF|robertocarlos
+Cafú|Cafú|br|2|DEF|cafu
+Sócrates|Sócrates|br|8|MED|socrates
+Marta|Marta|br|10|DEL|marta
+Luis Suárez|Suárez|uy|9|DEL|suarez
+Federico Valverde|Valverde|uy|15|MED|valverde
+Diego Forlán|Forlán|uy|10|DEL|forlan
+Edinson Cavani|Cavani|uy|21|DEL|cavani
+Obdulio Varela|Obdulio Varela|uy|5|MED|varela
+Alexis Sánchez|Alexis|cl|7|DEL|alexis
+Iván Zamorano|Zamorano|cl|9|DEL|zamorano
+Enner Valencia|Enner Valencia|ec|13|DEL|enner
+José Luis Chilavert|Chilavert|py|1|POR|chilavert
+Teófilo Cubillas|Cubillas|pe|10|MED|cubillas
+Javier "Chicharito" Hernández|Chicharito|mx|14|DEL|chicharito
+Guillermo Ochoa|Ochoa|mx|13|POR|ochoa
+Hugo Sánchez|Hugo Sánchez|mx|9|DEL|hugo
+Christian Pulisic|Pulisic|us|10|DEL|pulisic
+Keylor Navas|Keylor Navas|cr|1|POR|keylor
+Cristiano Ronaldo|Cristiano|pt|7|DEL|cr7
+Eusébio|Eusébio|pt|13|DEL|eusebio
+Luís Figo|Figo|pt|7|MED|figo
+Kylian Mbappé|Mbappé|fr|10|DEL|mbappe
+Zinedine Zidane|Zidane|fr|10|MED|zidane
+Antoine Griezmann|Griezmann|fr|7|DEL|griezmann
+Michel Platini|Platini|fr|10|MED|platini
+Thierry Henry|Henry|fr|12|DEL|henry
+Just Fontaine|Fontaine|fr|17|DEL|fontaine
+Lamine Yamal|Yamal|es|19|DEL|yamal
+Andrés Iniesta|Iniesta|es|6|MED|iniesta
+Iker Casillas|Casillas|es|1|POR|casillas
+Xavi Hernández|Xavi|es|8|MED|xavi
+Sergio Ramos|Sergio Ramos|es|15|DEF|ramos
+Alexia Putellas|Alexia Putellas|es|11|MED|alexia
+Harry Kane|Harry Kane|gb-eng|9|DEL|kane
+Jude Bellingham|Bellingham|gb-eng|10|MED|bellingham
+Bobby Charlton|Bobby Charlton|gb-eng|9|MED|charlton
+David Beckham|Beckham|gb-eng|7|MED|beckham
+Gordon Banks|Gordon Banks|gb-eng|1|POR|banks
+Manuel Neuer|Neuer|de|1|POR|neuer
+Franz Beckenbauer|Beckenbauer|de|5|DEF|beckenbauer
+Gerd Müller|Gerd Müller|de|9|DEL|muller
+Miroslav Klose|Klose|de|11|DEL|klose
+Gianluigi Buffon|Buffon|it|1|POR|buffon
+Paolo Maldini|Maldini|it|3|DEF|maldini
+Roberto Baggio|Baggio|it|10|DEL|baggio
+Andrea Pirlo|Pirlo|it|21|MED|pirlo
+Johan Cruyff|Cruyff|nl|14|DEL|cruyff
+Virgil van Dijk|Van Dijk|nl|4|DEF|vandijk
+Marco van Basten|Van Basten|nl|9|DEL|vanbasten
+Arjen Robben|Robben|nl|11|DEL|robben
+Erling Haaland|Haaland|no|9|DEL|haaland
+Luka Modrić|Modrić|hr|10|MED|modric
+Kevin De Bruyne|De Bruyne|be|7|MED|debruyne
+Robert Lewandowski|Lewandowski|pl|9|DEL|lewandowski
+Ferenc Puskás|Puskás|hu|10|DEL|puskas
+Lev Yashin|Yashin|su|1|POR|yashin
+Hristo Stoichkov|Stoichkov|bg|8|DEL|stoichkov
+Zlatan Ibrahimović|Zlatan|se|10|DEL|zlatan
+Mohamed Salah|Salah|eg|10|DEL|salah
+Sadio Mané|Mané|sn|10|DEL|mane
+Achraf Hakimi|Hakimi|ma|2|DEF|hakimi
+Samuel Eto'o|Eto'o|cm|9|DEL|etoo
+Roger Milla|Milla|cm|9|DEL|milla
+Didier Drogba|Drogba|ci|11|DEL|drogba
+George Weah|Weah|lr|14|DEL|weah
+Son Heung-min|Son|kr|7|DEL|son
+Kaoru Mitoma|Mitoma|jp|7|DEL|mitoma

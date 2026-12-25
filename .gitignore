@@ -4,3 +4,9 @@ assets/raw/fetch.log
 __pycache__/
 .claude/
 node_modules/
+# Láminas con escudos y marcas de terceros: no se suben al repo público.
+# Se regeneran con scripts/process_assets.py a partir de assets_raw/
+assets_raw/
+assets/players/
+assets/ui/
+docs/img/

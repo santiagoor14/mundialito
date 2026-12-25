@@ -1,8 +1,7 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { buildCharacter, buildBall } from "./body.js";
-import { LOOKS } from "./players.js";
-import { Animator } from "./anim.js";
+import { buildBall } from "./ball.js";
+import { buildSprite } from "./sprite.js";
 let R, env, host, loopId = 0, active = null, ro;
 export const quality = { ratio: 1.75, slow: 0, steps: 1, info: () => R && R.info.render };
 export function supported() { try { return !!document.createElement("canvas").getContext("webgl2"); } catch (e) { return false; } }
@@ -14,8 +13,17 @@ export function renderer() {
   R.domElement.className = "gl"; return R;
 }
 export const environment = () => { renderer(); return env; };
-const cache = {};
-export function character(id) { if (!cache[id]) { const rig = buildCharacter(LOOKS[id]); rig.id = id; rig.anim = new Animator(rig); cache[id] = rig; } const c = cache[id]; c.root.position.set(0, 0, 0); c.root.rotation.set(0, 0, 0); c.root.scale.setScalar(1); c.root.visible = true; c.anim.speed = 1; c.anim.gz = [0, 0]; c.body.rotation.order = "XYZ"; return c; }
+// Figuras: las texturas se cargan al usarlas y se liberan las más viejas (100 a la vez no caben en una tablet)
+export const players = { info: {}, url: (k) => k };
+const cache = new Map(), KEEP = 9;
+export async function loadCharacter(id, kick = false) {
+  const info = players.info[id], key = id + (kick && info.kick ? "+" : "");
+  if (!cache.has(key)) { const map = await new THREE.TextureLoader().loadAsync(players.url((kick && info.kick ? "k/" : "p/") + info.file)); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4; if (!cache.has(key)) cache.set(key, buildSprite(id, map, info)); else map.dispose(); }
+  const c = cache.get(key); cache.delete(key); cache.set(key, c);
+  if (cache.size > KEEP) for (const [k, r] of cache) { if (cache.size <= KEEP) break; if (!r.root.parent) { r.free(); cache.delete(k); } }
+  return c;
+}
+export function character(id, kick = false) { const c = cache.get(id + (kick && players.info[id].kick ? "+" : "")); c.root.position.set(0, 0, 0); c.root.rotation.set(0, 0, 0); c.root.visible = true; c.anim.speed = 1; c.anim.k = 0; c.roll = c.turn = 0; c.size = 1; c.anim.play("idle"); return c; }
 export const newBall = () => buildBall();
 // Monta una escena { scene, camera, tick(dt), resize?(w, h) } en un elemento
 export function mount(el, view) {

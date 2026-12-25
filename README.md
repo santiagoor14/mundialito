@@ -1,6 +1,6 @@
 # Mundialito de Leyendas · versión 2
 
-Juego de fútbol para niños: adivinar jugadores por su foto, banderas y mapa, adivinanzas por pistas
+Juego de fútbol para niños: adivinar jugadores borrosos, banderas y mapa, adivinanzas por pistas
 y un Modo Aventura con la historia de 45 jugadores. Tiene álbum de estampas, sobres, trofeos, récords
 y racha de días.
 
@@ -26,18 +26,27 @@ El progreso (álbum, estrellas, récords) se guarda en el navegador de cada disp
 | `tools/focus.json` | Recorte manual de las fotos que no son primer plano |
 | `tools/build_map.py` · `tools/build_assets.py` · `tools/build.py` | Arman el mapa, las imágenes embebidas y el HTML final |
 
-## Versión 2: juegos 3D
+## Versión 2: figuras, interfaz oscura/dorada y patada animada
 
-| Archivo | Qué contiene |
+| Archivo | Qué hace |
 | --- | --- |
-| `src3d/src/players.js` | Estilo de cada jugador 3D: piel, peinado, cara, uniforme, dato |
-| `src3d/src/head.js` · `body.js` | Esculpen cabeza, pelo, cuerpo y uniforme por código (three.js) |
-| `src3d/src/anim.js` | Animaciones: correr, patear, celebrar, escorpión… |
-| `src3d/src/stadium.js` · `penalty.js` · `museum.js` | Estadio, tanda de penales y museo |
-| `src/historia.js` | Preguntas de historia y récords |
-| `src/v2.js` · `src/v2.css` | Pantallas de la versión 2 |
+| `scripts/process_assets.py` | Recorta las láminas de `assets_raw/` (rembg + Pillow): 100 jugadores, kit de interfaz y versiones sin balón para patear; escribe `data/players.json` |
+| `src/roster.js`, `src/v2.js` | Los 100 jugadores, selección con filtros, museo y penales |
+| `src/skin.css` | Interfaz oscura con marcos metálicos y dorados |
+| `src3d/src/sprite.js` | Animación procedural: respiración, carga, impulso, celebración, vuelo del portero |
+| `src3d/src/penalty.js`, `stadium.js`, `ball.js` | Tanda de penales, estadio, chispas, estela y balón |
+| `src3d/src/museum.js` | Museo de jugadores |
+| `tools/render_backdrop.js` | Genera el fondo del inicio con el mismo estadio |
 
-Los uniformes son genéricos: colores de cada selección, sin escudos ni marcas oficiales.
+**Imágenes privadas.** Las láminas y todo lo que sale de ellas (`assets_raw/`, `assets/players/`,
+`assets/ui/`, `docs/img/`) llevan escudos y marcas de terceros, así que están en `.gitignore`.
+Sin ellas el juego de esta rama no muestra figuras y no debe publicarse en `main`.
+
+```sh
+pip install rembg pillow scipy opencv-python-headless onnxruntime
+python scripts/process_assets.py players && python scripts/process_assets.py ui
+tools/build.sh && node tools/render_backdrop.js && tools/build.sh
+```
 
 ## Volver a armar después de editar
 
@@ -52,8 +61,7 @@ python3 -I tools/build.py
 Para **agregar un jugador**: añade su entrada en `PLAYERS` (`src/data.js`) y su página de Wikipedia
 en `tools/fetch_assets.py`, ejecuta `python3 -I tools/fetch_assets.py assets/raw` y vuelve a armar.
 
-Las fotos son de Wikimedia Commons con licencias libres (CC BY, CC BY-SA, dominio público); los
-créditos de cada una están dentro del juego, en Ajustes, y en `assets/raw/photos.json`.
+La versión 2 ya no usa fotos: las tarjetas muestran las figuras de cada jugador.
 
 Los datos de los jugadores cubren su historia conocida hasta 2025; conviene revisar de vez en cuando
 los clubes actuales.

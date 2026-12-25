@@ -7,7 +7,7 @@ const SHOTS = 8;            // preguntas por partido
 const PACK_COST = 10;       // estrellas por sobre
 const fresh = () => ({
   name: "", shirt: { color: "#ffc531", num: 10 }, stars: 0, stickers: {}, records: {}, stories: {},
-  stats: { goles: 0, golazos: 0, flags: 0, matches: 0, packs: 0, saves: 0 }, p3d: { player: "messi", wins: {}, best: 0 },
+  stats: { goles: 0, golazos: 0, flags: 0, matches: 0, packs: 0, saves: 0 }, p3d: { player: "messi", keeper: "higuita", wins: {}, best: 0 },
   trophies: {}, days: { last: null, streak: 0, best: 0 }, settings: { sound: true, voice: true },
 });
 let S = load();
@@ -82,6 +82,7 @@ const Sfx = (() => {
   }
   fx.crowd = () => { burst(2.6, 500, 950, 0.5, 0.6, 0.3); burst(2.2, 1100, 1600, 0.22, 0.9, 0.35); fx.golazo(); };
   fx.kick = () => { tone(130, 0, 0.12, "sine", 0.4); burst(0.09, 900, 300, 0.35, 0.7, 0.005); };
+  fx.charge = () => { const c = ac(); if (!c) return; const o = c.createOscillator(), g = c.createGain(), t = c.currentTime; o.type = "sawtooth"; o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(420, t + 0.95); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.035, t + 0.2); g.gain.exponentialRampToValueAtTime(0.0001, t + 1); o.connect(g).connect(c.destination); o.start(t); o.stop(t + 1); };
   fx.whoosh = () => burst(0.35, 400, 1800, 0.16, 1.2, 0.12);
   return { play(n) { if (S.settings.sound) try { fx[n] && fx[n](); } catch (e) {} } };
 })();
@@ -181,7 +182,7 @@ function shirt(color, num, size = 72) {
 }
 function playerCard(p, { foil = false, num = true } = {}) {
   return `<div class="sticker${foil ? " foil" : ""}"><div class="card">
-    <img class="ph" src="${PHOTOS[p.id]}" alt="${esc(p.name)}">
+    <img class="ph" src="${fig(p.id)}" alt="${esc(p.name)}" loading="lazy">
     ${num ? `<span class="num">${stickerNum(p.id)}</span>` : ""}
     <img class="flag-corner" src="${FLAGS[p.c]}" alt="">
     <div class="strip">${esc(p.name)}<small>${POS[p.pos]} · ${esc(cname(p.c))}</small></div></div></div>`;
@@ -255,8 +256,8 @@ const topbar = (title, to = "home") => `<div class="bar">${back(to)}<h2 class="g
 // ───────────────────────── Modos de juego ─────────────────────────
 const MODES = {
   crack: { title: "¿Quién es el crack?", icon: "📸", color: "#2b5fe0",
-    desc: "Mira la foto, que se va aclarando, y adivina quién es.",
-    levels: [["Novato", "Los más famosos · 3 opciones"], ["Profesional", "Más cracks · 4 opciones"], ["Leyenda", "Foto con zoom · solo nombres"]] },
+    desc: "La figura se va aclarando. ¡Adivina quién es!",
+    levels: [["Novato", "Los más famosos · 3 opciones"], ["Profesional", "Más cracks · 4 opciones"], ["Leyenda", "Con zoom · solo nombres"]] },
   banderas: { title: "Banderas y mapa", icon: "🚩", color: "#16a05a",
     desc: "Reconoce banderas y encuentra países en el mapa.",
     levels: [["Banderas", "¿De qué país es la bandera?"], ["¿Dónde queda?", "Elige la bandera del país marcado"], ["Toca el país", "Búscalo tú en el mapa"]] },
@@ -361,7 +362,7 @@ function playerOptions(p, level, withFlag) {
 }
 // El apodo solo se menciona si aporta algo (no "Le dicen Lamine" a Lamine Yamal)
 const nickLine = (p) => (p.name.toLowerCase().includes(p.nick.toLowerCase()) ? "" : ` Le dicen "${esc(p.nick)}".`);
-const playerThumb = (p) => `<img class="ph" src="${PHOTOS[p.id]}" alt="">`;
+const playerThumb = (p) => `<img class="ph" src="${face(p.id)}" alt="">`;
 const MAKERS = {
   crack(level, used) {
     const p = choosePlayer(level, used);
@@ -370,7 +371,7 @@ const MAKERS = {
     return {
       answer: p.id, prompt: "¿Quién es este crack?",
       media: `<div class="reveal" id="reveal" style="--dur:${dur}s;--b:${[18, 22, 16][level]}px;--z:${level === 2 ? 2.6 : 1.08};--ox:${ox}%;--oy:${oy}%">
-        <div class="sticker"><div class="card"><img class="ph" src="${PHOTOS[p.id]}" alt="Foto misteriosa"></div></div></div>`,
+        <div class="sticker"><div class="card"><img class="ph" src="${fig(p.id)}" alt="Jugador misterioso"></div></div></div>`,
       options: playerOptions(p, level, level < 2),
       onShow() { const r = $("#reveal"); requestAnimationFrame(() => requestAnimationFrame(() => { r.classList.add("go"); r.style.setProperty("--b", "0px"); r.style.setProperty("--z", "1"); })); },
       onAnswer() { $("#reveal").classList.add("clear"); },
@@ -536,7 +537,7 @@ const VIEWS = {
     const nums = [1, 7, 9, 10, 11, 14, 19, 23];
     V.color = V.color || S.shirt.color; V.num = V.num || S.shirt.num;
     screen.innerHTML = `<div class="wrap" style="max-width:720px">
-      <div class="brand">MUNDIALITO DE LEYENDAS</div>
+      <img class="logo" src="${ui("logo")}" alt="Mundialito">
       <h1>${S.name ? "Tu ficha de jugador" : "¡Bienvenido, crack!"}</h1>
       <p>Vas a recorrer el mundo, conocer las historias de los grandes jugadores y llenar tu álbum de estampas.</p>
       <div class="panel-plain">
@@ -557,18 +558,22 @@ const VIEWS = {
     const storiesDone = Object.keys(S.stories).length;
     const tile = (act, icon, t, d, color, extra = "", cls = "") =>
       `<button class="tile ${cls}" data-act="${act}"><div class="in" style="--c:${color}"><span class="ico">${icon}</span><div style="display:flex;flex-direction:column;gap:6px;flex:1;min-width:0"><span class="t">${t}</span><span class="d">${d}</span>${extra}</div></div></button>`;
-    screen.innerHTML = `<div class="wrap">
-      <div class="bar"><div class="hello grow">${shirt(S.shirt.color, S.shirt.num, 64)}<div style="min-width:0"><div class="brand">MUNDIALITO DE LEYENDAS</div><h2>¡Hola, ${esc(S.name)}!</h2></div></div>
+    const art = (src, cls = "") => `<img class="art ${cls}" src="${src}" alt="">`, star = pl3D(), squad = ["pibe", "cr7", "messi", "maradona", "mbappe"].filter((k) => k !== star).slice(0, 4); squad.splice(2, 0, star);
+    screen.innerHTML = `<div class="wrap wide home">
+      <div class="bar"><div class="hello grow">${shirt(S.shirt.color, S.shirt.num, 54)}<h2>¡Hola, ${esc(S.name)}!</h2></div>
         <span class="chip gold" id="starchip">⭐ ${S.stars}</span><span class="chip" title="Días seguidos jugando">🔥 ${S.days.streak}</span>
         <button class="icon-btn" data-act="go:settings" aria-label="Ajustes">⚙</button></div>
+      <section class="hero-main" style="--bg:url('${ui("estadio")}')"><img class="logo" src="${ui("logo")}" alt="Mundialito"><div class="squad">${squad.map((k) => figure(k)).join("")}</div>
+        <div class="hero-btns"><button class="btn green play" data-act="go:penales"><span class="tri"></span>¡Jugar!</button><button class="btn blue" data-act="go:seleccion">Selección de jugador</button></div></section>
       <div class="tiles">
-        <button class="tile hero v2" data-act="go:penales"><div class="in"><img class="hero3d" src="${HERO3D}" alt=""><div style="display:flex;flex-direction:column;gap:8px"><span class="t">Penales 3D</span><span class="d">Responde, patea y ataja con las leyendas en el estadio.</span></div></div></button>
-        ${tile("go:museo", "🏛️", "Museo 3D", "Conoce a las leyendas de cerca: gíralas y míralas celebrar.", "#7a3fd0", "", "wide")}
-        ${tile("go:vitrina", "🏆", "Vitrina", `${Object.keys(S.trophies).length} de ${TROPHIES.length} trofeos y tus récords`, "#142047")}
-        ${tile("go:adventure", "🗺️", "Modo Aventura", `Viaja por el mundo y descubre la historia de cada jugador. Próxima parada: ${flag(stop, "fl")} <b>${esc(cname(stop))}</b>`, "#e8323c",
-          `<div class="progress" aria-label="Historias completadas"><i style="width:${(storiesDone / PLAYERS.length) * 100}%"></i></div><span class="d">${storiesDone} de ${PLAYERS.length} historias</span>`, "hero")}
-        ${Object.entries(MODES).map(([k, m]) => tile("levels:" + k, m.icon, m.title, m.desc, m.color)).join("")}
-        ${tile("go:album", "📒", "Mi álbum", `${have} de ${total} estampas · ${S.stars >= PACK_COST ? "¡Puedes abrir un sobre!" : `Sobre: ${PACK_COST} ⭐`}`, "#ffc531", "", "gold hero")}
+        ${tile("go:adventure", art(ui("torneo")), "Modo Aventura", `Viaja por el mundo y descubre la historia de cada jugador. Próxima parada: ${flag(stop, "fl")} <b>${esc(cname(stop))}</b>`, "#0f6b3f",
+          `<div class="progress" aria-label="Historias completadas"><i style="width:${(storiesDone / PLAYERS.length) * 100}%"></i></div><span class="d">${storiesDone} de ${PLAYERS.length} historias</span>`, "wide")}
+        ${tile("go:museo", art(fig("pele"), "fig"), "Museo", "Conoce de cerca a las 100 leyendas.", "#4b2a86")}
+        ${tile("levels:crack", art(ui("carta")), MODES.crack.title, MODES.crack.desc, "#14508f")}
+        ${tile("levels:banderas", art(ui("medalla")), MODES.banderas.title, MODES.banderas.desc, "#0f6b3f")}
+        ${tile("levels:pistas", art(ui("cronometro")), MODES.pistas.title, MODES.pistas.desc, "#8a3b12")}
+        ${tile("go:album", art(ui("nuevo")), "Mi álbum", `${have} de ${total} estampas · ${S.stars >= PACK_COST ? "¡Puedes abrir un sobre!" : `Sobre: ${PACK_COST} ⭐`}`, "#7a5a14", "", "wide")}
+        ${tile("go:vitrina", art(ui("ico_copa")), "Vitrina", `${Object.keys(S.trophies).length} de ${TROPHIES.length} trofeos y tus récords`, "#1d3454")}
       </div></div>`;
     $$(".tile .d img.fl").forEach((i) => { i.style.cssText = "width:28px;vertical-align:-4px;border-radius:3px;margin:0 2px"; });
   },
@@ -707,11 +712,11 @@ const VIEWS = {
   },
 
   vitrina() {
-    const rows = LEVELS3D.map(([n], i) => `<tr><td>🥅 Penales 3D</td><td>${n}</td><td class="n">–</td><td class="n">${i ? "" : S.p3d.best || "–"}</td><td class="n">${S.p3d.wins[i] || 0} ganadas</td></tr>`).join("") + Object.entries(MODES).flatMap(([k, m]) => m.levels.map(([n], i) => {
+    const rows = LEVELS3D.map(([n], i) => `<tr><td>🥅 Penales</td><td>${n}</td><td class="n">–</td><td class="n">${i ? "" : S.p3d.best || "–"}</td><td class="n">${S.p3d.wins[i] || 0} ganadas</td></tr>`).join("") + Object.entries(MODES).flatMap(([k, m]) => m.levels.map(([n], i) => {
       const r = S.records[recKey(k, i)];
       return `<tr><td>${m.icon} ${esc(m.title)}</td><td>${esc(n)}</td><td class="n">${r ? r.goles + "/" + SHOTS : "–"}</td><td class="n">${r ? r.points : "–"}</td><td class="n">${r ? r.plays : 0}</td></tr>`;
     })).join("");
-    screen.innerHTML = `<div class="wrap">${topbar("🏆 Vitrina")}
+    screen.innerHTML = `<div class="wrap">${topbar("Vitrina")}
       <h3>Trofeos (${Object.keys(S.trophies).length} de ${TROPHIES.length})</h3>
       <div class="trophies">${TROPHIES.map((t) => `<div class="trophy ${S.trophies[t.id] ? "" : "off"}"><span class="i">${t.icon}</span><b>${esc(t.name)}</b><span>${esc(t.desc)}</span></div>`).join("")}</div>
       <h3>Récords</h3>
@@ -728,15 +733,14 @@ const VIEWS = {
       <div class="panel-plain"><b>Para el adulto</b>
         <p class="muted" style="font-size:.95rem">El progreso se guarda en este dispositivo. Los datos de los jugadores son de su historia conocida hasta 2025; los clubes actuales pueden cambiar.</p>
         <div id="resetZone"><button class="btn small red" data-act="reset1">Borrar todo el progreso</button></div></div>
-      <div class="panel-plain"><b>Créditos de las fotos</b><p class="muted" style="font-size:.9rem">Fotos de Wikimedia Commons con licencias libres. Recortadas para las estampas.</p>
-        <div class="credits">${PLAYERS.map((p) => { const c = CREDITS[p.id] || {}; return `<div><b>${esc(p.name)}</b>: ${esc(c.author || "?")} · ${esc(c.license || "")} · <a href="${esc(c.page || "#")}" target="_blank" rel="noopener">ver archivo</a></div>`; }).join("")}
+      <div class="panel-plain"><b>Créditos</b><div class="credits">
         <div>Banderas: flagcdn.com (dominio público). Mapa: Natural Earth vía world-atlas.</div></div></div></div>`;
   },
 };
 
 // ───────────────────────── Acciones ─────────────────────────
 const ACTIONS = {
-  go: (to, arg) => (to === "levels" ? go("levels", { mode: arg }) : to === "stop" ? go("stop", { c: arg }) : go(to)),
+  go: (to, arg) => (to === "levels" ? go("levels", { mode: arg }) : to === "stop" ? go("stop", { c: arg }) : to === "seleccion" ? go(to, { from: arg }) : go(to)),
   levels: (mode) => go("levels", { mode }),
   start: (mode, lvl) => startMatch(mode, lvl),
   answer: (key) => answer(key),
