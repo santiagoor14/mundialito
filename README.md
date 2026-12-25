@@ -31,6 +31,7 @@ El progreso (álbum, estrellas, récords) se guarda en el navegador de cada disp
 | Archivo | Qué hace |
 | --- | --- |
 | `scripts/process_assets.py` | Recorta las láminas de `assets_raw/` (rembg + Pillow): 100 jugadores, kit de interfaz y versiones sin balón para patear; escribe `data/players.json` |
+| `scripts/remove_crests.py` | Borra escudos y logos de las camisetas (zonas en `scripts/crests.json`): lee `assets_raw/players_original/`, que es una copia de `assets/players/` recién salida de `process_assets.py` |
 | `src/roster.js`, `src/v2.js` | Los 100 jugadores, selección con filtros, museo y penales |
 | `src/skin.css` | Interfaz oscura con marcos metálicos y dorados |
 | `scripts/rig_sprites.py` | Encuentra cuello, hombros, cadera y piernas de cada figura y los guarda en `data/rigs.json` |

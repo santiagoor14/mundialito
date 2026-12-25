@@ -35,8 +35,9 @@ for p in roster:
     p["rig"] = rig("p/" + w[:-5])
     if p["kick"]: p["rigk"] = rig("k/" + w[:-5])
     p["file"] = w[:-5]; p["top"] = round((592 - Image.open(PLAY / f).getchannel("A").point(lambda v: 255 * (v > 90)).getbbox()[1]) / 600, 3); p["c"] = p.pop("country"); del p["image"]
-for f in [*KIT.glob("*.png"), *(ROOT / "assets/built").glob("estadio.png")]: webp(f, IMG / "ui" / (f.stem + ".webp"), q=88)
+for f in [*(f for f in KIT.glob("*.png") if f.stem != "trofeo"), *(ROOT / "assets/built").glob("estadio.png")]: webp(f, IMG / "ui" / (f.stem + ".webp"), q=88)
 data = "const ROSTER=" + json.dumps(roster, ensure_ascii=False, separators=(",", ":")) + ";\n"
+(IMG / "ui/trofeo.webp").unlink(missing_ok=True)  # copia de un trofeo real y no se usa: no se publica
 # El enlace privado va en un solo archivo (imágenes adentro); la app instalable las pide por separado
 files = sorted(IMG.rglob("*.webp")); keys = [f.relative_to(IMG).as_posix()[:-5] for f in files]
 inline = "const IMGS=" + json.dumps({k: "data:image/webp;base64," + base64.b64encode(f.read_bytes()).decode() for k, f in zip(keys, files)}) + ";\n"
