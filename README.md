@@ -40,13 +40,14 @@ El progreso (álbum, estrellas, récords) se guarda en el navegador de cada disp
 | `src3d/src/museum.js` | Museo de jugadores |
 | `tools/render_backdrop.js` | Genera el fondo del inicio con el mismo estadio |
 
-**Imágenes privadas.** Las láminas y todo lo que sale de ellas (`assets_raw/`, `assets/players/`,
-`assets/ui/`, `docs/img/`) llevan escudos y marcas de terceros, así que están en `.gitignore`.
-Sin ellas el juego de esta rama no muestra figuras y no debe publicarse en `main`.
+**Imágenes privadas.** Las láminas originales (`assets_raw/`, `assets/players/`, `assets/ui/`) llevan
+escudos y marcas de terceros, así que están en `.gitignore`. En `docs/img/` solo van las figuras ya
+limpias con `scripts/remove_crests.py`: hay que pasarlo siempre antes de armar y publicar.
 
 ```sh
 pip install rembg pillow scipy opencv-python-headless onnxruntime
 python scripts/process_assets.py players && python scripts/process_assets.py ui
+rm -rf assets_raw/players_original && cp -r assets/players assets_raw/players_original && python scripts/remove_crests.py
 tools/build.sh && node tools/render_backdrop.js && tools/build.sh
 ```
 

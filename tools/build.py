@@ -83,15 +83,20 @@ sw_reg = """<script>if("serviceWorker" in navigator){addEventListener("load",()=
 
 (PWA / "sw.js").write_text("const IMG = " + json.dumps(["img/" + k + ".webp" for k in keys]) + ";\n" + """const CACHE = "mundialito-v2";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-180.png"];
-self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE))); caches.open(CACHE).then((c) => IMG.forEach((u) => c.add(u).catch(() => {}))); self.skipWaiting(); });
+self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE.map((u) => new Request(u, { cache: "reload" }))))); caches.open(CACHE).then((c) => IMG.forEach((u) => c.add(u).catch(() => {}))); self.skipWaiting(); });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))));
-  self.clients.claim();
+  // Si había una versión anterior abierta, la recarga para que pase sola a la nueva.
+  e.waitUntil((async () => {
+    const old = (await caches.keys()).filter((k) => k !== CACHE);
+    await Promise.all(old.map((k) => caches.delete(k)));
+    await self.clients.claim();
+    if (old.length) for (const w of await self.clients.matchAll({ type: "window" })) w.navigate(w.url).catch(() => {});
+  })());
 });
 // Primero la red para el juego (así llegan las versiones nuevas) y caché si no hay internet.
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
-  e.respondWith(fetch(e.request).then((res) => {
+  e.respondWith(fetch(e.request, e.request.mode === "navigate" ? { cache: "no-cache" } : {}).then((res) => {
     const copy = res.clone();
     if (res.ok || res.type === "opaque") caches.open(CACHE).then((c) => c.put(e.request, copy));
     return res;
