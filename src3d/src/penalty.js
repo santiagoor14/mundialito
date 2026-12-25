@@ -55,7 +55,7 @@ export function penalty(el, opt) {
   const MARK = [-1.15, GOAL.spot + 2.7];
   // Impulso y golpe: carrera corta, estirón, pausa de 40 ms y, recién ahí, sale el balón
   async function runUp(c, pw = .5) {
-    const [x0, z0] = MARK, x1 = c.solid ? -.3 : -1.05, z1 = GOAL.spot + (c.solid ? .95 : .35); c.anim.play("run"); opt.sfx("whoosh");
+    const [x0, z0] = MARK, x1 = -1.05, z1 = GOAL.spot + .35; c.anim.play("run"); opt.sfx("whoosh");
     await anim(.34 - .1 * pw, (t) => { const e = t * t; c.root.position.set(lerp(x0 - .1, x1, e), 0, lerp(z0, z1, e)); }); c.anim.play("kick"); await wait(.07);
     freeze = .04; fx.hit(ball.position.clone().add(V(0, .1, .3)), pw); opt.sfx("kick", pw); if (pw > .6) shake = max(shake, .1 + pw * .22); zoom = .35 + pw * .65; await wait(.001);
   }
@@ -82,7 +82,7 @@ export function penalty(el, opt) {
   async function shoot(tired) {
     place(me, ...MARK, 0, "idle"); foeGK.anim.play("ready"); view("shoot"); sway = lv.speed * (tired ? .8 : 1.35); osc = Math.random() * 6; opt.sfx("whistle");
     tip("👆 Mantén el dedo en el arco y <b>suelta para patear</b>"); if (!st.round) opt.say("Pon el dedo en el arco, lejos del portero. Mantenlo para cargar, y suelta para patear."); setAim(V(0, 2.4, 0));
-    const { t, pw } = await new Promise((ok) => { onAim = ok; }); sway = false; tip(""); me.heading = PI - Math.atan2(t.x - MARK[0], GOAL.spot) * .8; const x = foeGK.root.position.x, reach = lv.reach + (tired ? 0 : 1) - (t.y > 3.3 ? .7 : 0) - (pw - .3) * 1.1, saved = abs(t.x - x) < reach;
+    const { t, pw } = await new Promise((ok) => { onAim = ok; }); sway = false; tip(""); const x = foeGK.root.position.x, reach = lv.reach + (tired ? 0 : 1) - (t.y > 3.3 ? .7 : 0) - (pw - .3) * 1.1, saved = abs(t.x - x) < reach;
     aim.visible = false; fx.color(pw > .92 ? "#ff8a2a" : pw > .6 ? "#ffc84a" : "#cfe2ff"); await runUp(me, pw); setPower(0); if (pw > .92) gfx("supertiro", "side"); foeGK.anim.speed = 1; const hot = !saved;
     const T = .62 - pw * .22; dive(foeGK, t.x, t.y, saved, T); const z = saved ? .75 : 0; await fly(V(t.x, t.y, z), T, { pw, bend: t.x * .12, arc: .9 - pw * .45, onFrame: (p) => { if (p > .45 && slow === 1) { slow = .3; view("net"); } } });
     if (saved) { opt.sfx("save"); shake = .25; banner("¡La atajó!", "blue"); slow = .5; deflect(Math.sign(t.x - x) || 1, 1); await wait(.35); slow = 1; land(foeGK); me.anim.play("sad"); foeGK.anim.play("fly"); opt.say("¡Uy, la atajó!"); await wait(.9); }

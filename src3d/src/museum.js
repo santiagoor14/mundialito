@@ -15,13 +15,13 @@ export function museum(el, id, { onSwipe } = {}) {
     const cyl = (r, h, y, m) => { const q = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 1.02, h, 72), m); q.position.y = y; q.receiveShadow = true; scene.add(q); }; cyl(1.75, .1, -.05, new THREE.MeshPhysicalMaterial({ color: "#35608c", roughness: .3, clearcoat: .5 })); cyl(1.82, .07, -.135, gold); cyl(2.1, .3, -.32, navy); cyl(2.16, .06, -.49, gold);
     const b = newBall(); b.scale.setScalar(1.15); scene.add(b); return { scene, b, fx: buildFx(scene) };
   })());
-  const camera = new THREE.PerspectiveCamera(30, 1, .1, 100); let cur = null, old = null, t = 1, dir = 1, turn = 0, t0 = 0, x0 = null, revert = 0, time = 0, small = false, ask = 0, juggleZoom = 0, hold = 0;
-  const show = (nid, d) => { if (old) old.root.removeFromParent(); old = cur; cur = character(nid); if (old === cur) old = null; S.scene.add(cur.root); cur.anim.play("sway"); revert = 1.5; dir = d; t = 0; turn = 0; hold = 0; };
+  const camera = new THREE.PerspectiveCamera(30, 1, .1, 100); let cur = null, old = null, t = 1, dir = 1, turn = 0, x0 = null, revert = 0, time = 0, small = false, ask = 0, juggleZoom = 0;
+  const show = (nid, d) => { if (old) old.root.removeFromParent(); old = cur; cur = character(nid); if (old === cur) old = null; S.scene.add(cur.root); cur.anim.play("sway"); revert = 1.5; dir = d; t = 0; };
   const set = async (nid, d = 1) => { const k = ++ask; await loadCharacter(nid); if (k === ask && el.isConnected) show(nid, d); };
-  const down = (e) => { if (!e.target.closest("button")) { x0 = e.clientX; t0 = turn; } }, move = (e) => { if (x0 !== null) turn = cur.solid ? t0 + (e.clientX - x0) * .011 : clamp((e.clientX - x0) * .006, -.75, .75); }, up = (e) => { if (x0 !== null && abs(e.clientX - x0) > 90 && onSwipe && !cur.solid) onSwipe(e.clientX < x0 ? 1 : -1); x0 = null; };
+  const down = (e) => { if (!e.target.closest("button")) x0 = e.clientX; }, move = (e) => { if (x0 !== null) turn = clamp((e.clientX - x0) * .006, -.75, .75); }, up = (e) => { if (x0 !== null && abs(e.clientX - x0) > 90 && onSwipe) onSwipe(e.clientX < x0 ? 1 : -1); x0 = null; };
   el.addEventListener("pointerdown", down); addEventListener("pointermove", move); addEventListener("pointerup", up); addEventListener("pointercancel", up);
   show(id, 1); mount(el, { scene: S.scene, camera, resize(w, h) { small = w / h < .95; camera.fov = small ? 34 : 30; camera.setViewOffset(w, h, w >= 760 && w > h ? 170 : 0, small ? h * (w < 560 ? .19 : .13) : w < 760 ? h * .1 : 0, w, h); }, tick(dt) {
-    time += dt; t = Math.min(1, t + dt * 2.2); const e = 1 - Math.pow(1 - t, 3); if (x0 === null) { if (cur.solid) { hold = max(0, hold - dt); if (!hold) { turn = ((turn + PI) % (2 * PI) + 2 * PI) % (2 * PI) - PI; turn = lerp(turn, .35 * sin(time * .6), 1 - Math.exp(-dt * 1.6)); } } else turn = lerp(turn, .1 * sin(time * .8), 1 - Math.exp(-dt * 6)); } else hold = 2.5;
+    time += dt; t = Math.min(1, t + dt * 2.2); const e = 1 - Math.pow(1 - t, 3); if (x0 === null) turn = lerp(turn, .1 * sin(time * .8), 1 - Math.exp(-dt * 6));
     cur.root.position.x = (1 - e) * 6 * dir; cur.turn = turn; cur.size = lerp(.6, 1, e); cur.anim.update(dt, camera);
     if (old) { old.root.position.x = -e * 8 * dir; old.anim.update(dt, camera); if (t >= 1) { old.root.removeFromParent(); old = null; } }
     if (revert > 0 && (revert -= dt) <= 0) cur.anim.play("idle");

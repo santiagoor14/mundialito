@@ -63,7 +63,7 @@ const VIEWS3D = {
 };
 function minfo3D() {
   const k = V.all[V.i], p = X[k], h = P[k], f = factOf(k);
-  $("#minfo").innerHTML = `<div class="m-card"><div class="m-name"><img src="${xflag(p.c)}" alt="${esc(xc(p.c).name)}"><div><h2>${esc(p.name)}</h2><span class="muted">${POS[p.pos]} · N.º ${p.number} · ${h ? esc(h.born) : esc(xc(p.c).name)}</span></div>${f ? `<button class="icon-btn" data-act="m3say" aria-label="Escuchar">🔊</button>` : ""}</div><p>${f ? esc(f) : "Su historia llega muy pronto al museo."}</p>${p.model ? `<p class="m-tip">👆 ¡En 3D! Gíralo con el dedo</p>` : ""}
+  $("#minfo").innerHTML = `<div class="m-card"><div class="m-name"><img src="${xflag(p.c)}" alt="${esc(xc(p.c).name)}"><div><h2>${esc(p.name)}</h2><span class="muted">${POS[p.pos]} · N.º ${p.number} · ${h ? esc(h.born) : esc(xc(p.c).name)}</span></div>${f ? `<button class="icon-btn" data-act="m3say" aria-label="Escuchar">🔊</button>` : ""}</div><p>${f ? esc(f) : "Su historia llega muy pronto al museo."}</p>
     <div class="m-btns"><button class="btn small" data-act="m3move:cheer:3">Celebrar</button><button class="btn small" data-act="m3move:spin:3.1">Salto con giro</button><button class="btn small" data-act="m3move:juggle:6">Cabecitas</button><button class="btn small green" data-act="m3play:${k}">Patear penales</button></div></div>`;
   Voice.say(p.name);
 }

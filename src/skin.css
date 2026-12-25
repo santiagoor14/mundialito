@@ -111,4 +111,3 @@ th, td { border-bottom-color: #29405d; } td.n { font-weight: 700; } .trophy.off 
 @media (max-width: 480px) { .home .bar { gap: 8px; } .home .hello { min-width: 0; flex: 1 1 0; } .home .hello h2 { font-size: 1.2rem; } }
 @media (max-height: 520px) and (min-width: 600px) { .penwrap { grid-template-columns: 210px minmax(0, 1fr); } .penhero .figure { width: 130px; } .penhero .btn { font-size: 1rem; padding-inline: 14px; min-height: 48px; } .selwrap { grid-template-columns: 230px minmax(0, 1fr); } .selside { grid-template-columns: 1fr; text-align: center; position: static; } .selside .figure { width: 120px; } .selinfo { justify-items: center; } .selinfo h2 { font-size: 1.3rem; } }
 @media (max-height: 520px) and (min-width: 600px) { .selwrap { align-items: start; } .selside { align-content: start; } }
-.m-tip { font: 700 1.05rem/1.2 var(--display); color: #ffdf8e; }
