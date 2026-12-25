@@ -35,16 +35,19 @@ El progreso (álbum, estrellas, récords) se guarda en el navegador de cada disp
 | `src/skin.css` | Interfaz oscura con marcos metálicos y dorados |
 | `src3d/src/sprite.js` | Animación procedural: respiración, carga, impulso, celebración, vuelo del portero |
 | `src3d/src/penalty.js`, `stadium.js`, `ball.js` | Tanda de penales, estadio, chispas, estela y balón |
+| `scripts/build_model.py`, `scripts/models/*.json` | Convierte un GLB de IA en jugador 3D: separa la figura, baja triángulos, repinta con las vistas de frente y espalda y pone esqueleto |
+| `src3d/src/model.js` | Animación hueso por hueso de los jugadores 3D (si el modelo no carga, usa la figura plana) |
 | `src3d/src/museum.js` | Museo de jugadores |
 | `tools/render_backdrop.js` | Genera el fondo del inicio con el mismo estadio |
 
 **Imágenes privadas.** Las láminas y todo lo que sale de ellas (`assets_raw/`, `assets/players/`,
-`assets/ui/`, `docs/img/`) llevan escudos y marcas de terceros, así que están en `.gitignore`.
+`assets/ui/`, `assets/models/`, `docs/img/`) llevan escudos y marcas de terceros, así que están en `.gitignore`.
 Sin ellas el juego de esta rama no muestra figuras y no debe publicarse en `main`.
 
 ```sh
-pip install rembg pillow scipy opencv-python-headless onnxruntime
+pip install rembg pillow scipy opencv-python-headless onnxruntime trimesh fast-simplification xatlas
 python scripts/process_assets.py players && python scripts/process_assets.py ui
+python scripts/build_model.py pibe   # jugadores 3D: assets_raw/pibe.glb y assets_raw/pibe_vistas.jpg
 tools/build.sh && node tools/render_backdrop.js && tools/build.sh
 ```
 

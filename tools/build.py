@@ -5,7 +5,7 @@
 
 Uso (desde la carpeta del proyecto): python3 -I tools/build.py
 """
-import base64, json, pathlib, re
+import base64, json, pathlib, re, shutil
 from PIL import Image, ImageDraw
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -30,12 +30,14 @@ for p in roster:
     f = pathlib.Path(p["image"]).name; w = f[:-4] + ".webp"
     webp(PLAY / f, IMG / "p" / w); webp(PLAY / f, IMG / "h" / w, face, 82); p["kick"] = (PLAY / "kick" / f).exists()
     if p["kick"]: webp(PLAY / "kick" / f, IMG / "k" / w)
+    if (ROOT / "assets/models" / (p["id"] + ".glb")).exists():  # jugador 3D con esqueleto (scripts/build_model.py)
+        (IMG / "m").mkdir(exist_ok=True); shutil.copy2(ROOT / "assets/models" / (p["id"] + ".glb"), IMG / "m"); webp(ROOT / "assets/models" / (p["id"] + ".png"), IMG / "m" / (p["id"] + ".webp"), q=88); p["model"] = 1
     p["file"] = w[:-5]; p["top"] = round((592 - Image.open(PLAY / f).getchannel("A").point(lambda v: 255 * (v > 90)).getbbox()[1]) / 600, 3); p["c"] = p.pop("country"); del p["image"]
 for f in [*KIT.glob("*.png"), *(ROOT / "assets/built").glob("estadio.png")]: webp(f, IMG / "ui" / (f.stem + ".webp"), q=88)
 data = "const ROSTER=" + json.dumps(roster, ensure_ascii=False, separators=(",", ":")) + ";\n"
 # El enlace privado va en un solo archivo (imágenes adentro); la app instalable las pide por separado
 files = sorted(IMG.rglob("*.webp")); keys = [f.relative_to(IMG).as_posix()[:-5] for f in files]
-inline = "const IMGS=" + json.dumps({k: "data:image/webp;base64," + base64.b64encode(f.read_bytes()).decode() for k, f in zip(keys, files)}) + ";\n"
+inline = "const IMGS=" + json.dumps({k: "data:image/webp;base64," + base64.b64encode(f.read_bytes()).decode() for k, f in zip(keys, files)} | {f"m/{f.name}": "data:model/gltf-binary;base64," + base64.b64encode(f.read_bytes()).decode() for f in sorted((IMG / "m").glob("*.glb"))}) + ";\n"
 
 body = (SRC / "shell.html").read_text()
 # Se insertan con funciones para que las barras invertidas del contenido no se interpreten
@@ -76,7 +78,7 @@ sw_reg = """<script>if("serviceWorker" in navigator){addEventListener("load",()=
               {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
 }, ensure_ascii=False, indent=1))
 
-(PWA / "sw.js").write_text("const IMG = " + json.dumps(["img/" + k + ".webp" for k in keys]) + ";\n" + """const CACHE = "mundialito-v2";
+(PWA / "sw.js").write_text("const IMG = " + json.dumps(["img/" + k + ".webp" for k in keys] + ["img/m/" + f.name for f in sorted((IMG / "m").glob("*.glb"))]) + ";\n" + """const CACHE = "mundialito-v2";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-180.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE))); caches.open(CACHE).then((c) => IMG.forEach((u) => c.add(u).catch(() => {}))); self.skipWaiting(); });
 self.addEventListener("activate", (e) => {

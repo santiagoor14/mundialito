@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { sin, cos, PI, abs, max, clamp, lerp, ss, canvas, tex } from "./util.js";
 export const TALL = 4.95, WIDE = TALL * 520 / 600; // alto del lienzo de 600 px en metros del estadio
 const geo = new THREE.PlaneGeometry(WIDE, TALL); geo.translate(0, TALL / 2 - .066, 0);
-let blobT; const blobTex = () => blobT ||= tex(canvas(128, 128, (c) => { const g = c.createRadialGradient(64, 64, 4, 64, 64, 62); g.addColorStop(0, "rgba(0,10,20,.62)"); g.addColorStop(.55, "rgba(0,10,20,.34)"); g.addColorStop(1, "rgba(0,10,20,0)"); c.fillStyle = g; c.fillRect(0, 0, 128, 128); }));
+let blobT; export const blobTex = () => blobT ||= tex(canvas(128, 128, (c) => { const g = c.createRadialGradient(64, 64, 4, 64, 64, 62); g.addColorStop(0, "rgba(0,10,20,.62)"); g.addColorStop(.55, "rgba(0,10,20,.34)"); g.addColorStop(1, "rgba(0,10,20,0)"); c.fillStyle = g; c.fillRect(0, 0, 128, 128); }));
 // Cada pose devuelve { y: salto, sy: estirar, lean: inclinar (− = hacia el balón), x, flip }
 const hop = (t, T, h) => { const p = (t / T) % 1, up = p < .72, q = up ? p / .72 : 0, land = up ? 0 : sin((p - .72) / .28 * PI); return { y: up ? h * 4 * q * (1 - q) : 0, sy: 1 + (up ? .07 * sin(q * PI) : -.13 * land) }; };
 export const CLIPS = {
